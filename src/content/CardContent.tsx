@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { MediaAsset } from '../components/MediaAsset';
 import { CARDS_DATA } from '../data/cards';
 import { PROFILE_DATA } from '../data/profile';
 import type { CardData, CardId } from '../data/types';
 import type { PortfolioCard } from '../game/types';
 import { useAppStore } from '../store/appStore';
-import { ChartView } from './ChartView';
+import { isVideoAsset } from '../utils/mediaPreloader';
+import { LazyChartView } from './LazyChartView';
 import { RichTextView, TONE_COLOR } from './RichTextView';
 
 interface CardContentProps {
@@ -16,26 +18,17 @@ export function CardContent({ card, mode }: CardContentProps) {
   const isR = mode === 'reader';
   const wireframe = useAppStore((s) => s.wireframe);
   const setWireframe = useAppStore((s) => s.setWireframe);
+  const wireframeSegment = useAppStore((s) => s.wireframeSegment);
+  const setWireframeSegment = useAppStore((s) => s.setWireframeSegment);
+  const openLightbox = useAppStore((s) => s.openLightbox);
   const openCardReader = useAppStore((s) => s.openCardReader);
-  const trailerUrl = useAppStore((s) => s.trailerUrl);
-  const editorPrefix = isR ? 'reader' : 'world';
-  const trailerEditorOpen = useAppStore((s) => s.trailerEditors[editorPrefix]);
-  const openTrailerLink = useAppStore((s) => s.openTrailerLink);
-  const toggleTrailerEditor = useAppStore((s) => s.toggleTrailerEditor);
-  const saveTrailerUrl = useAppStore((s) => s.saveTrailerUrl);
   const images = useAppStore((s) => s.images);
-  const setImage = useAppStore((s) => s.setImage);
   const resumeExploreFromCastle = useAppStore((s) => s.resumeExploreFromCastle);
   const openCoverLetter = useAppStore((s) => s.openCoverLetter);
   const enterDocumentMode = useAppStore((s) => s.enterDocumentMode);
-  const preparePrint = useAppStore((s) => s.preparePrint);
 
-  const [trailerDraft, setTrailerDraft] = useState(trailerUrl);
   const [chartViewMode, setChartViewMode] = useState<'media' | 'chart'>('media');
   const [codeViewMode, setCodeViewMode] = useState<'media' | 'code'>('media');
-  useEffect(() => {
-    setTrailerDraft(trailerUrl);
-  }, [trailerUrl]);
 
   const data: CardData = CARDS_DATA[card.id as CardId] ?? CARDS_DATA['goal-card'];
   const rail = isR ? null : <div className="popup-platform-rail" />;
@@ -56,7 +49,8 @@ export function CardContent({ card, mode }: CardContentProps) {
 
   const renderBody = () => {
     switch (data.kind) {
-      case 'boxes':
+      case 'boxes': {
+        const hasImages = Boolean(data.evidenceImages && data.evidenceImages.length > 0);
         return (
           <>
             <div className="flex items-center justify-between gap-2 shrink-0">
@@ -64,15 +58,77 @@ export function CardContent({ card, mode }: CardContentProps) {
               {readBtn}
             </div>
             {data.title && <h3 className={`${tTitle} shrink-0`}>{data.title}</h3>}
-            <div className={`space-y-1.5 ${tBody} flex-1`} style={{ color: 'var(--ink-2)' }}>
-              {data.boxes.map((box, idx) => (
-                <div key={idx} className={`paper-recessed ${isR ? (data.boxPadding === 'lg' ? 'p-3.5' : 'p-3') : 'p-2'}`}>
-                  <strong style={{ color: TONE_COLOR[box.headingTone] }}>{box.heading}</strong>
-                  <br />
-                  {box.body}
+            {hasImages && data.evidenceImages ? (
+              isR ? (
+                <div className="space-y-3">
+                  <div className={`space-y-2 ${tBody}`} style={{ color: 'var(--ink-2)' }}>
+                    {data.boxes.map((box, idx) => (
+                      <div key={idx} className={`paper-recessed ${data.boxPadding === 'lg' ? 'p-3.5' : 'p-3'}`}>
+                        <strong style={{ color: TONE_COLOR[box.headingTone] }}>{box.heading}</strong>
+                        <br />
+                        {box.body}
+                      </div>
+                    ))}
+                  </div>
+                  <div className={`grid gap-3 ${data.evidenceImages.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
+                    {data.evidenceImages.map((img, idx) => (
+                      <figure key={idx} className="space-y-1.5">
+                        <button
+                          type="button"
+                          onClick={() => openLightbox(img)}
+                          className="w-full h-60 rounded-lg border border-black/10 bg-[#F5F4F0] p-1.5 flex items-center justify-center overflow-hidden cursor-zoom-in"
+                          title="클릭하여 크게 보기"
+                        >
+                          <img src={img.src} alt={img.alt} className="w-full h-full object-contain" decoding="async" />
+                        </button>
+                        <figcaption className="text-[11px] leading-snug" style={{ color: 'var(--ink-3)' }}>
+                          {img.caption}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
                 </div>
-              ))}
-            </div>
+              ) : (
+                <div className="flex-1 min-h-0 flex gap-2">
+                  <div className="flex-1 min-w-0 flex flex-col justify-center gap-1.5 text-[9.8px] leading-[1.35]" style={{ color: 'var(--ink-2)' }}>
+                    {data.boxes.map((box, idx) => (
+                      <div key={idx} className="paper-recessed p-1.5">
+                        <strong style={{ color: TONE_COLOR[box.headingTone] }}>{box.heading}</strong>
+                        <br />
+                        {box.body}
+                      </div>
+                    ))}
+                  </div>
+                  <div
+                    className={`shrink-0 grid gap-1 ${
+                      data.evidenceImages.length > 1 ? 'w-[106px] grid-cols-2' : 'w-[88px] grid-cols-1'
+                    }`}
+                  >
+                    {data.evidenceImages.map((img, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => openLightbox(img)}
+                        className="h-full min-h-0 rounded-lg border border-black/10 bg-[#F5F4F0] p-1 flex flex-col items-center justify-center overflow-hidden cursor-zoom-in"
+                        title={`${img.alt} — 클릭하여 확대`}
+                      >
+                        <img src={img.src} alt={img.alt} className="w-full h-full object-contain" decoding="async" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )
+            ) : (
+              <div className={`space-y-1.5 ${tBody} flex-1`} style={{ color: 'var(--ink-2)' }}>
+                {data.boxes.map((box, idx) => (
+                  <div key={idx} className={`paper-recessed ${isR ? (data.boxPadding === 'lg' ? 'p-3.5' : 'p-3') : 'p-2'}`}>
+                    <strong style={{ color: TONE_COLOR[box.headingTone] }}>{box.heading}</strong>
+                    <br />
+                    {box.body}
+                  </div>
+                ))}
+              </div>
+            )}
             {data.footer && (
               <p className={`${isR ? 'text-xs p-3' : 'text-[10px] px-2 py-1'} paper-recessed shrink-0`} style={{ color: 'var(--ink-2)' }}>
                 <RichTextView spans={data.footer} />
@@ -80,6 +136,7 @@ export function CardContent({ card, mode }: CardContentProps) {
             )}
           </>
         );
+      }
 
       case 'chart': {
         const showMedia = Boolean(data.media && chartViewMode === 'media');
@@ -123,16 +180,35 @@ export function CardContent({ card, mode }: CardContentProps) {
                 }
                 style={{ backgroundColor: '#1B1A17' }}
               >
-                <img
+                <MediaAsset
                   src={data.media.src}
+                  poster={data.media.poster}
                   alt={data.media.alt}
                   className={isR ? 'w-full h-auto block' : 'w-full h-full object-contain block'}
                 />
               </div>
             ) : (
-              <div className={isR ? 'relative w-full h-[270px]' : 'world-chart-wrap'}>
-                <ChartView kind={data.chartKind} compact={!isR} />
-              </div>
+              data.chartImage ? (
+                <div
+                  className={
+                    isR
+                      ? 'relative w-full h-[270px] rounded-lg overflow-hidden border border-black/10'
+                      : 'flex-1 min-h-0 rounded-lg overflow-hidden border border-black/10 flex items-center justify-center'
+                  }
+                  style={{ backgroundColor: '#1B1A17' }}
+                >
+                  <img
+                    src={data.chartImage.src}
+                    alt={data.chartImage.alt}
+                    className="w-full h-full object-contain"
+                    decoding="async"
+                  />
+                </div>
+              ) : (
+                <div className={isR ? 'relative w-full h-[270px]' : 'world-chart-wrap'}>
+                  <LazyChartView kind={data.chartKind} compact={!isR} />
+                </div>
+              )
             )}
           </>
         );
@@ -191,81 +267,149 @@ export function CardContent({ card, mode }: CardContentProps) {
 
       case 'wireframe': {
         const wf = data.wireframe;
+        const seg = wireframeSegment === 'spender' ? wf.spender : wf.nonSpender;
         return (
           <>
             <div className="flex items-center justify-between gap-1.5 shrink-0">
-              <span className={tLabel} style={{ color: TONE_COLOR[data.labelTone] }}>{data.label}</span>
-              <div className="flex items-center gap-1">
+              <span className={`${tLabel} truncate`} style={{ color: TONE_COLOR[data.labelTone] }}>{data.label}</span>
+              <div className="flex items-center gap-1 shrink-0">
                 <div className="wf-switch">
                   <button
                     type="button"
                     onClick={() => setWireframe('asis')}
                     className={`wf-btn${wireframe === 'asis' ? ' active' : ''}`}
                   >
-                    현재
+                    As-Is
                   </button>
                   <button
                     type="button"
                     onClick={() => setWireframe('tobe')}
                     className={`wf-btn${wireframe === 'tobe' ? ' active' : ''}`}
                   >
-                    개선안
+                    To-Be
                   </button>
                 </div>
                 {readBtn}
               </div>
             </div>
-            <div className={`phone-shell ${isR ? 'max-w-[300px] mx-auto w-full' : 'flex-1 min-h-0 flex flex-col'}`}>
-              <div className={`phone-viewport ${isR ? 'p-4 space-y-3' : 'p-2.5 flex-1 flex flex-col justify-between gap-1.5'}`}>
-                <div className="rounded-lg px-2 py-1.5 text-center" style={{ background: '#F3EFE6' }}>
-                  <p className={`${isR ? 'text-[11px]' : 'text-[9.5px]'} font-bold`} style={{ color: '#8C5A2B' }}>
-                    {wf.progressText}
+            {wireframe === 'asis' ? (
+              <div className={isR ? 'space-y-2 max-w-[300px] mx-auto w-full' : 'flex-1 min-h-0 flex flex-col gap-1.5'}>
+                <button
+                  type="button"
+                  onClick={() => openLightbox(wf.asisImage)}
+                  className={
+                    isR
+                      ? 'w-full h-72 rounded-lg border border-black/10 bg-[#F5F4F0] p-1.5 flex items-center justify-center overflow-hidden cursor-zoom-in'
+                      : 'flex-1 min-h-0 rounded-lg border border-black/10 bg-[#F5F4F0] p-1 flex items-center justify-center overflow-hidden cursor-zoom-in'
+                  }
+                  title="클릭하여 실측 화면 확대"
+                >
+                  <img src={wf.asisImage.src} alt={wf.asisImage.alt} className="w-full h-full object-contain" decoding="async" />
+                </button>
+                <p className={`${isR ? 'text-xs' : 'text-[9.5px]'} text-center shrink-0`} style={{ color: 'var(--ink-2)' }}>
+                  {wf.asisCaption}
+                </p>
+              </div>
+            ) : seg.image ? (
+              <div className={isR ? 'space-y-2 max-w-[300px] mx-auto w-full' : 'flex-1 min-h-0 flex flex-col gap-1.5'}>
+                <div className="wf-switch w-full justify-between shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setWireframeSegment('spender')}
+                    className={`wf-btn flex-1 text-center${wireframeSegment === 'spender' ? ' active' : ''}`}
+                  >
+                    {wf.spender.tabLabel}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setWireframeSegment('nonspender')}
+                    className={`wf-btn flex-1 text-center${wireframeSegment === 'nonspender' ? ' active' : ''}`}
+                  >
+                    {wf.nonSpender.tabLabel}
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openLightbox(seg.image!)}
+                  className={
+                    isR
+                      ? 'w-full h-72 rounded-lg border border-black/10 bg-[#F5F4F0] p-1.5 flex items-center justify-center overflow-hidden cursor-zoom-in'
+                      : 'flex-1 min-h-0 rounded-lg border border-black/10 bg-[#F5F4F0] p-1 flex items-center justify-center overflow-hidden cursor-zoom-in'
+                  }
+                  title="클릭하여 To-Be 화면 확대"
+                >
+                  <img src={seg.image.src} alt={seg.image.alt} className="w-full h-full object-contain" decoding="async" />
+                </button>
+                <p className={`${isR ? 'text-xs' : 'text-[9.5px]'} text-center shrink-0`} style={{ color: 'var(--ink-2)' }}>
+                  {seg.image.caption}
+                </p>
+              </div>
+            ) : (
+              <div
+                className={
+                  isR
+                    ? 'max-w-[310px] mx-auto w-full rounded-lg border border-black/15 bg-[#FAF7F2] p-3.5 space-y-2.5'
+                    : 'flex-1 min-h-0 rounded-lg border border-black/15 bg-[#FAF7F2] p-2 flex flex-col justify-between gap-1.5'
+                }
+              >
+                <div className="wf-switch w-full justify-between">
+                  <button
+                    type="button"
+                    onClick={() => setWireframeSegment('spender')}
+                    className={`wf-btn flex-1 text-center${wireframeSegment === 'spender' ? ' active' : ''}`}
+                  >
+                    {wf.spender.tabLabel}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setWireframeSegment('nonspender')}
+                    className={`wf-btn flex-1 text-center${wireframeSegment === 'nonspender' ? ' active' : ''}`}
+                  >
+                    {wf.nonSpender.tabLabel}
+                  </button>
+                </div>
+
+                <div className="text-center space-y-0.5">
+                  <div className="flex items-center justify-center gap-1.5">
+                    <span className={`${isR ? 'text-xs' : 'text-[10px]'} font-bold`} style={{ color: 'var(--ink-1)' }}>
+                      {wf.popupTitle}
+                    </span>
+                    <span
+                      className={`${isR ? 'text-[11px]' : 'text-[9px]'} font-bold px-1.5 py-0.5 rounded tabular`}
+                      style={{ backgroundColor: '#ECEAE3', color: '#2F6F4E' }}
+                    >
+                      {wf.progressBadge}
+                    </span>
+                  </div>
+                  <p className={isR ? 'text-[11px]' : 'text-[9px]'} style={{ color: 'var(--ink-3)' }}>
+                    {wf.progressSub} · <strong style={{ color: 'var(--ink-1)' }}>{wf.timeLabel}</strong> · {seg.conditionTag}
                   </p>
-                  <div className="w-full h-1.5 rounded-full mt-1 overflow-hidden" style={{ background: '#E2D9C8' }}>
-                    <div className="h-full" style={{ width: `${wf.progressPercent}%`, background: '#D95400' }} />
+                </div>
+
+                <div className="space-y-1.5">
+                  <div
+                    className={`py-1.5 rounded text-center text-white font-bold tabular ${isR ? 'text-xs' : 'text-[10px]'}`}
+                    style={{ backgroundColor: wireframeSegment === 'spender' ? '#D95400' : '#2F6F4E' }}
+                  >
+                    {seg.coinCta}
+                  </div>
+                  {wireframeSegment === 'nonspender' && (
+                    <div
+                      className={`py-1.5 rounded text-center text-white font-bold ${isR ? 'text-xs' : 'text-[10px]'}`}
+                      style={{ backgroundColor: '#264653' }}
+                    >
+                      {wf.nonSpender.rvCta}
+                    </div>
+                  )}
+                  <div
+                    className={`py-1 rounded text-center font-semibold border border-black/10 ${isR ? 'text-xs' : 'text-[9.5px]'}`}
+                    style={{ backgroundColor: '#ECEAE3', color: 'var(--ink-2)' }}
+                  >
+                    {wf.retryLabel}
                   </div>
                 </div>
-                {wireframe === 'asis' ? (
-                  <div className="space-y-2 text-center py-1">
-                    <div className="rounded-lg p-2.5" style={{ background: '#F4EFEA' }}>
-                      <p className={`${isR ? 'text-sm' : 'text-[11px]'} font-bold`} style={{ color: '#9A2C2C' }}>{wf.asis.title}</p>
-                      <p className={isR ? 'text-xs' : 'text-[9.5px]'} style={{ color: '#57534E' }}>{wf.asis.desc}</p>
-                    </div>
-                    <div className={`py-2 rounded-lg ${isR ? 'text-xs' : 'text-[9.5px]'} font-semibold`} style={{ background: '#E7E5E4', color: '#78716C' }}>
-                      {wf.asis.cta}
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-2">
-                    <div className="rounded-lg p-2 text-center" style={{ background: '#EDF2F0' }}>
-                      <p className={`${isR ? 'text-xs' : 'text-[9.5px]'} font-bold`} style={{ color: '#264653' }}>
-                        {wf.tobeA.cardTitle}
-                      </p>
-                      <div className={`mt-1 py-1.5 rounded text-white ${isR ? 'text-xs' : 'text-[9.5px]'} font-bold`} style={{ background: '#264653' }}>
-                        {wf.tobeA.cta}
-                      </div>
-                    </div>
-                    {wf.branchNote && (
-                      <p className={`${isR ? 'text-[10px]' : 'text-[9px]'} text-center font-semibold`} style={{ color: 'var(--ink-3)' }}>
-                        {wf.branchNote}
-                      </p>
-                    )}
-                    <div className="rounded-lg p-2" style={{ background: '#FBF1EA' }}>
-                      <div className={`flex justify-between ${isR ? 'text-xs' : 'text-[9.5px]'} font-bold`} style={{ color: '#D95400' }}>
-                        <span>{wf.tobeB.title}</span>
-                        <span>{wf.tobeB.badge}</span>
-                      </div>
-                      <p className={isR ? 'text-[11px]' : 'text-[9.5px]'} style={{ color: '#57534E' }}>
-                        {wf.tobeB.desc}
-                      </p>
-                      <div className={`mt-1 py-1.5 rounded text-white text-center ${isR ? 'text-xs' : 'text-[9.5px]'} font-bold tabular`} style={{ background: '#D95400' }}>
-                        {wf.tobeB.cta}
-                      </div>
-                    </div>
-                  </div>
-                )}
               </div>
-            </div>
+            )}
           </>
         );
       }
@@ -281,41 +425,6 @@ export function CardContent({ card, mode }: CardContentProps) {
             <p className={`${tBody} flex-1`} style={{ color: 'var(--ink-2)' }}>
               <RichTextView spans={data.body} />
             </p>
-            {trailerEditorOpen && (
-              <div className="flex items-center gap-1.5">
-                <input
-                  type="url"
-                  placeholder={data.placeholder}
-                  value={trailerDraft}
-                  onChange={(e) => setTrailerDraft(e.target.value)}
-                  className="flex-1 min-w-0 px-2 py-1 rounded text-[10px] bg-white border border-black/15"
-                />
-                <button
-                  type="button"
-                  onClick={() => saveTrailerUrl(trailerDraft)}
-                  className="card-zoom-btn"
-                >
-                  저장
-                </button>
-              </div>
-            )}
-            <div className="flex items-center justify-between gap-1.5 pt-1 rule-top shrink-0">
-              <button
-                type="button"
-                onClick={openTrailerLink}
-                className="card-zoom-btn"
-                style={{ background: '#D95400', padding: '4px 9px' }}
-              >
-                {data.trailerBtnLabel}
-              </button>
-              <button
-                type="button"
-                onClick={() => toggleTrailerEditor(editorPrefix)}
-                className="card-zoom-btn soft"
-              >
-                {data.editorBtnLabel}
-              </button>
-            </div>
           </>
         );
 
@@ -348,28 +457,20 @@ export function CardContent({ card, mode }: CardContentProps) {
               {data.slots.map((slot) => {
                 const imgSrc = images[slot.imageKey];
                 return (
-                  <label
+                  <button
                     key={slot.imageKey}
-                    className={`upload-slot relative flex flex-col items-center justify-center cursor-pointer overflow-hidden text-center ${
-                      imgSrc ? 'p-1' : 'p-2'
-                    }`}
+                    type="button"
+                    onClick={() => openLightbox({ src: imgSrc, alt: slot.alt })}
+                    className="relative rounded-lg border border-black/10 bg-[#F5F4F0] p-1 flex items-center justify-center overflow-hidden cursor-zoom-in"
+                    title="클릭하여 크게 보기"
                   >
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => setImage(slot.imageKey, e.target.files?.[0])}
+                    <MediaAsset
+                      src={imgSrc}
+                      poster={isVideoAsset(imgSrc) ? slot.poster : undefined}
+                      className="w-full h-full object-contain"
+                      alt={slot.alt}
                     />
-                    {imgSrc ? (
-                      <img src={imgSrc} className="w-full h-full object-contain" alt={slot.alt} />
-                    ) : (
-                      <span className={`${isR ? 'text-xs' : 'text-[10px]'} font-semibold`} style={{ color: 'var(--ink-3)' }}>
-                        {slot.placeholderLines[0]}
-                        <br />
-                        {slot.placeholderLines[1]}
-                      </span>
-                    )}
-                  </label>
+                  </button>
                 );
               })}
             </div>
@@ -416,8 +517,9 @@ export function CardContent({ card, mode }: CardContentProps) {
                   }
                   style={{ backgroundColor: '#111318' }}
                 >
-                  <img
+                  <MediaAsset
                     src={data.media.src}
+                    poster={data.media.poster}
                     alt={data.media.alt}
                     className={isR ? 'w-full h-auto block' : 'w-full h-full object-contain block'}
                   />
@@ -492,16 +594,13 @@ export function CardContent({ card, mode }: CardContentProps) {
                 <button type="button" onClick={openCoverLetter} className="card-zoom-btn soft">
                   자소서
                 </button>
-                <button type="button" onClick={enterDocumentMode} className="card-zoom-btn">
-                  전체 문서
-                </button>
                 <button
                   type="button"
-                  onClick={preparePrint}
+                  onClick={enterDocumentMode}
                   className="card-zoom-btn"
-                  style={{ background: '#D95400' }}
+                  style={{ background: 'var(--accent)' }}
                 >
-                  PDF
+                  전체 문서
                 </button>
               </div>
             </div>

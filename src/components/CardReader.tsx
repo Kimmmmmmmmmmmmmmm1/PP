@@ -63,7 +63,7 @@ export function CardReader() {
           </button>
         </div>
         <div id="card-reader-body" ref={bodyRef} className="space-y-4">
-          {card && <CardContent key={card.id} card={card} mode="reader" />}
+          {readerOpen && card && <CardContent key={card.id} card={card} mode="reader" />}
         </div>
         <div
           className="px-4 sm:px-5 py-3 flex items-center justify-between gap-2 no-print"

@@ -1,6 +1,83 @@
 import type { GameEngine } from './engine';
-import { CASTLE_X, GOAL_FLAG_X, WORLD_WIDTH } from './level';
+import { CASTLE_X, GOAL_FLAG_X, SECTION_BACKDROPS, WORLD_WIDTH } from './level';
 import { drawRoundedRect, drawSprite } from './sprites';
+
+function drawSectionBackdrops(
+  ctx: CanvasRenderingContext2D,
+  camX: number,
+  time: number,
+  cameraZoom: number,
+  mode: GameEngine['game']['mode'],
+  goalCardSpawnProgress: number
+): void {
+  const fadeDist = 140;
+  const zoomDim = mode === 'INTRO' || cameraZoom > 1.45 ? 0.55 : 1;
+
+  for (const sec of SECTION_BACKDROPS) {
+    if (camX < sec.startX - 200 || camX > sec.endX + 200) continue;
+
+    const enterAlpha = camX < sec.startX ? Math.max(0, 1 - (sec.startX - camX) / fadeDist) : 1;
+    const exitAlpha = camX > sec.endX ? Math.max(0, 1 - (camX - sec.endX) / fadeDist) : 1;
+    const clearFade = sec.id === 'clear' ? Math.max(0, 1 - goalCardSpawnProgress * 1.5) : 1;
+    const alpha = Math.min(enterAlpha, exitAlpha) * zoomDim * clearFade;
+    if (alpha <= 0.01) continue;
+
+    const drawX = Math.round(sec.centerX + (camX - sec.centerX) * 0.12);
+    const drawY = Math.round(sec.y + Math.sin(time * 1.4 + sec.centerX * 0.01) * 2);
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // 1. Stage tag
+    const tagText = `■ ${sec.tag} ■`;
+    const tagY = Math.round(drawY - sec.titleSize * 0.82);
+    ctx.font = '400 16px "Press Start 2P", "DungGeunMo", monospace';
+    ctx.fillStyle = 'rgba(22, 118, 168, 0.44)';
+    ctx.fillText(tagText, drawX + 3, tagY + 3);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
+    ctx.fillText(tagText, drawX, tagY);
+
+    // 2. Giant main title
+    ctx.font = sec.isLatinTitle
+      ? `400 ${sec.titleSize}px "Press Start 2P", "DungGeunMo", monospace`
+      : `400 ${sec.titleSize}px "DungGeunMo", "Press Start 2P", monospace`;
+    const measuredTitleWidth = ctx.measureText(sec.title).width;
+    ctx.fillStyle = 'rgba(22, 118, 168, 0.42)';
+    ctx.fillText(sec.title, drawX + 6, drawY + 6);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.52)';
+    ctx.fillText(sec.title, drawX, drawY);
+
+    // 3. Pixel divider bar + flanking dots
+    const barW = Math.round(Math.min(420, Math.max(200, measuredTitleWidth * 0.55)));
+    const barH = 4;
+    const barX = Math.round(drawX - barW / 2);
+    const barY = Math.round(drawY + sec.titleSize * 0.56 - barH / 2);
+    const leftDotX = barX - 14;
+    const rightDotX = barX + barW + 8;
+
+    ctx.fillStyle = 'rgba(22, 118, 168, 0.36)';
+    ctx.fillRect(barX + 3, barY + 3, barW, barH);
+    ctx.fillRect(leftDotX + 3, barY + 3, 6, barH);
+    ctx.fillRect(rightDotX + 3, barY + 3, 6, barH);
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+    ctx.fillRect(barX, barY, barW, barH);
+    ctx.fillRect(leftDotX, barY, 6, barH);
+    ctx.fillRect(rightDotX, barY, 6, barH);
+
+    // 4. Subtitle
+    const subY = Math.round(drawY + sec.titleSize * 0.56 + 26);
+    ctx.font = '400 22px "DungGeunMo", "Press Start 2P", monospace';
+    ctx.fillStyle = 'rgba(22, 118, 168, 0.40)';
+    ctx.fillText(sec.sub, drawX + 3, subY + 3);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.50)';
+    ctx.fillText(sec.sub, drawX, subY);
+
+    ctx.restore();
+  }
+}
 
 const BUSHES: [number, number][] = [
   [112, 485],
@@ -51,6 +128,9 @@ export function renderFrame(ctx: CanvasRenderingContext2D, engine: GameEngine): 
   ctx.translate(halfW, halfH);
   ctx.scale(totalScale, totalScale);
   ctx.translate(-camX, -camY);
+
+  // Giant Pixel Section Backdrops (behind clouds, blocks, cards, and Mario)
+  drawSectionBackdrops(ctx, camX, game.time, camera.zoom, game.mode, engine.goalCard.spawnProgress);
 
   // Eyed Clouds
   for (let cx = 90; cx < WORLD_WIDTH; cx += 520) {

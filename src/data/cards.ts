@@ -1,36 +1,72 @@
-import chessSimulGif from '../assets/ChessSimul.gif';
-import exammakerGif from '../assets/Exammaker.gif';
+import chessSimulPoster from '../assets/ChessSimul-poster.jpg';
+import chessSimulVideo from '../assets/ChessSimul.mp4';
+import exammakerPoster from '../assets/Exammaker-poster.jpg';
+import exammakerVideo from '../assets/Exammaker.mp4';
+import hangulPlayPoster from '../assets/hangul-play-poster.jpg';
+import synergyNetworkImg from '../assets/synergy-network.jpg';
+import wcHintCoinsImg from '../assets/wc-hint-coins.jpg';
+import wcOvenRaceImg from '../assets/wc-ovenrace-continue.jpg';
+import wcShopBundleImg from '../assets/wc-shop-bundle.jpg';
 import { WIREFRAME_DATA } from './profile';
 import type { CardData, CardId } from './types';
 
 export const CARD_C1_DIAG: CardData = {
   id: 'c1-diag',
   kind: 'boxes',
-  label: '01-1 · Word Cookies!® 직접 플레이 분석',
+  label: '01-1 · 현황 진단 & Core Value',
   labelTone: 'accent',
-  title: '30,000+ 스테이지 · 전면 광고 없는 강점 속 두 가지 빈틈',
-  boxPadding: 'lg',
+  boxPadding: 'md',
   boxes: [
     {
-      heading: '① Oven Race 진입-실패 간 UX·수익화 단절',
+      heading: '강점 (Core Value)',
       headingTone: 'ink1',
-      body: '진입은 10코인/RV 무료 참가를 지원하면서, 60초 타임오버 시엔 100코인·재도전만 남아 코인 부족 시 즉시 이탈합니다.',
+      body: '30,000+ 스테이지 볼륨, 본편 스테이지 간 강제 전면 광고 없음(자발적 RV 중심).',
     },
     {
-      heading: '② 미국 Top 10 SKU 기준 $1.99 가격대 공백',
-      headingTone: 'ink1',
-      body: '$0.99(1종) 다음이 $2.99(3종)라 주력 번들에 $1.99가 비어 있어 첫 결제 심리적 저항이 발생합니다.',
+      heading: '상점 실측 · 단일 과제 집중',
+      headingTone: 'accent',
+      body: '₩3,300·₩6,600 특가와 ₩9,900~₩44,000+ 번들이 탄탄함. 신상품 추가보다 기존 상점 전환을 부르는 코인 Sink 정상화가 핵심.',
+    },
+  ],
+  evidenceImages: [
+    {
+      src: wcShopBundleImg,
+      alt: '상점 현금 힌트 번들 실측',
+      caption: '₩9,900~₩44,000 상시 힌트 번들 라인업',
     },
   ],
 };
 
 export const CARD_C1_SKU: CardData = {
   id: 'c1-sku',
-  kind: 'chart',
-  label: '01-2 · 미국 앱스토어 인기 SKU ($0.99~$4.99)',
-  labelTone: 'accent',
-  subtitle: '미국 Top 10 인기 소액 SKU 중 $1.99 공백',
-  chartKind: 'sku',
+  kind: 'boxes',
+  label: '01-2 · 실측 병목 발견',
+  labelTone: 'slate',
+  boxPadding: 'md',
+  boxes: [
+    {
+      heading: '병목 1 · 코인 Sink 불균형',
+      headingTone: 'ink1',
+      body: '본편 힌트(100·200·300코인) 대비 오븐 레이스 이어하기는 횟수 무제한 15코인(+30초) 고정(최저가 1/6 이하)으로 무료 코인이 소진되지 않음.',
+    },
+    {
+      heading: '병목 2 · 실패 구간 RV 공백',
+      headingTone: 'accent',
+      body: '진입(10코인/1일 1회 RV)과 달리 8/14 타임오버 팝업에 RV가 없어 코인 Hoarding 무과금층이 그대로 이탈.',
+    },
+  ],
+  evidenceImages: [
+    {
+      src: wcHintCoinsImg,
+      alt: '본편 Vanilla 04 어려움 힌트 단가',
+      caption: '본편 우측 자발적 RV, 힌트 단가(100·200·300코인)',
+    },
+    {
+      src: wcOvenRaceImg,
+      alt: '오븐 레이스 타임오버 팝업 실측',
+      caption: '진입 10코인 차감, 타임오버 팝업',
+    },
+  ],
 };
 
 export const CARD_C1_BENCH: CardData = {
@@ -39,79 +75,67 @@ export const CARD_C1_BENCH: CardData = {
   label: '01-3 · 글로벌 퍼즐 3종 비교 (본편·이벤트 분리)',
   labelTone: 'accent',
   headers: [
-    { text: '항목', className: 'w-14' },
+    { text: '비교 항목', className: 'w-16' },
     { text: 'Word Cookies!', tone: 'accent' },
     { text: 'Wordscapes' },
     { text: 'Royal Match' },
   ],
   rows: [
     {
-      label: '본편 광고',
+      label: '콘텐츠 볼륨',
       labelMuted: true,
       cells: [
-        { content: [{ text: '전면 광고 없음', strong: true }] },
-        { content: ['매판 전면 광고'] },
-        { content: ['광고 없음 (IAP)'] },
-      ],
-    },
-    {
-      label: '실패/이벤트',
-      labelMuted: true,
-      cells: [
-        { content: ['진입 RV / 100코인'] },
-        { content: ['미니게임 코인·RV'] },
-        { content: ['코인 + 구제 팩'] },
-      ],
-    },
-    {
-      label: '소액 SKU',
-      labelMuted: true,
-      cells: [
-        { content: ['$0.99 / $2.99 / $3.99', { br: true }, { text: '($1.99 공백)', bold: true, tone: 'accent' }] },
-        { content: [{ text: '$1.99 번들', strong: true }, ' 운영'] },
-        { content: ['맥락형 소액 팩'] },
-      ],
-    },
-    {
-      label: '볼륨',
-      labelMuted: true,
-      cells: [
-        { content: [{ text: '30,000+', strong: true }, ' 스테이지'] },
-        { content: ['6,000+ 스테이지'] },
+        { content: [{ text: '30,000+', strong: true }] },
+        { content: ['6,000+ · Master'] },
         { content: ['지속 업데이트'] },
       ],
     },
-  ],
-  footer: [
-    '본편 ',
-    { text: 'No Interstitial', strong: true, tone: 'ink1' },
-    '은 유지하고, Oven Race 실패 구간에만 ',
-    { text: 'RV + $1.99 구제 팩', strong: true, tone: 'accent' },
-    '을 이식합니다.',
+    {
+      label: '[본편] 광고',
+      labelMuted: true,
+      cells: [
+        { content: [{ text: '전면 광고 없음', strong: true }, { br: true }, '(RV 위주)'] },
+        { content: ['전면 광고 노출'] },
+        { content: ['광고 없음'] },
+      ],
+    },
+    {
+      label: '[본편] 소모',
+      labelMuted: true,
+      cells: [
+        { content: ['제한 없음 ·', { br: true }, '100~300 힌트'] },
+        { content: ['제한 없음 ·', { br: true }, '코인 힌트'] },
+        { content: ['이동 횟수 제한'] },
+      ],
+    },
+    {
+      label: '[이벤트/실패]',
+      labelMuted: true,
+      cells: [
+        { content: ['진입 1일 1회 RV ·', { br: true }, '고정 15코인'] },
+        { content: ['Mt. Fortune 등', { br: true }, '코인·RV'] },
+        { content: ['실패 직후', { br: true }, '점증 코인 이어하기'] },
+      ],
+    },
   ],
 };
 
 export const CARD_C1_SOL: CardData = {
   id: 'c1-sol',
   kind: 'boxes',
-  label: '01-4 · 카니발라이제이션 방어 퍼널 & $1.99 설계',
+  label: '01-4 · 개선 제안 — 2트랙 & 카니발라이제이션 방어',
   labelTone: 'slate',
   boxPadding: 'md',
   boxes: [
     {
-      heading: '1단계 (코인 ≥ 100) · 기존 코인 Sink 보호',
+      heading: '제안 1 · 점증형 이어하기 (15 → 30 → 50코인)',
       headingTone: 'ink1',
-      body: '기존 100코인 이어하기만 노출해 인게임 재화 소모를 잠식하지 않습니다.',
+      body: '1회차(15코인)는 유지하고 반복 비용을 상향해 코인 Sink 정상화 및 상점 번들 전환 유도. 3회차(50코인)도 본편 최저가 힌트(100)의 절반이라 반발 최소화.',
     },
     {
-      heading: '2단계 (코인 < 100 · 1차 초과) · 제안 A: RV +15초',
+      heading: '제안 2 · 세그먼트 격리 RV (+30초)',
       headingTone: 'slate',
-      body: '진입부 RV 문법을 연결해 판당 1회 연장(완주율·IAA 보완).',
-    },
-    {
-      heading: "3단계 (RV 소진 재실패) · 제안 B: $1.99 Chef's Rescue Pack",
-      headingTone: 'accent',
-      body: '즉시 +15초 + 480코인(달러당 약 241코인) + Hint·Pick + Boosted Time 15분 (1일 1회 격리).',
+      body: '비과금·미소비 세그먼트의 달성률 70% 이상 1차 타임오버 시 라운드당 1회만 +30초 연장 RV를 격리 노출해 기존 코인 소비층 잠식을 방어.',
     },
   ],
 };
@@ -119,7 +143,7 @@ export const CARD_C1_SOL: CardData = {
 export const CARD_C1_WF: CardData = {
   id: 'c1-wf',
   kind: 'wireframe',
-  label: '01-5 · 인게임 화면 비교 (As-Is / To-Be 분기)',
+  label: '01-5 · 인게임 화면 비교 — As-Is / To-Be',
   labelTone: 'accent',
   wireframe: WIREFRAME_DATA,
 };
@@ -127,35 +151,33 @@ export const CARD_C1_WF: CardData = {
 export const CARD_C1_SPEC: CardData = {
   id: 'c1-spec',
   kind: 'table',
-  label: '01-6 · 개발·디자인 협업 스펙 & A/B 검증 지표',
+  label: '01-6 · 협업 스펙표 & A/B 테스트 검증 지표',
   labelTone: 'slate',
-  intro: '자기잠식 방어를 위해 노출 조건·상한과 가드레일 지표를 함께 정의했습니다.',
-  headers: [{ text: '항목' }, { text: '조건 · 측정 지표' }, { text: '제한 · 목적' }],
+  headers: [{ text: '구분' }, { text: '조건 / 지표' }, { text: '제한 / 목적' }],
   rows: [
     {
-      label: 'RV +15초',
-      cells: [{ content: ['2단계↑ · 코인<100 · 1차 초과'] }, { content: ['라운드 1회'] }],
+      label: '점증 이어하기',
+      cells: [{ content: ['타임오버 시 15→30→50코인'] }, { content: ['3회 이후 50 고정 · 테이블 수정'] }],
     },
     {
-      label: '$1.99 팩',
-      cells: [{ content: ['진행 70%↑ · 코인<100 · RV 소진'] }, { content: ['1일 1회 격리'] }],
+      label: '세그먼트 격리 RV (+30초)',
+      cells: [{ content: ['70%↑·비과금·미소비 1차'] }, { content: ['판당 1회 · 진입 RV SDK 재활용'] }],
     },
     {
-      label: 'KPI',
-      cells: [{ content: ['Oven Race 완주율 · $1.99 첫 구매율 · D7 · ARPDAU'], colSpan: 2 }],
+      label: '핵심 KPI',
+      cells: [{ content: ['1인당 코인 소모량 · 이벤트 완주율 · RV 시청률'], colSpan: 2 }],
     },
     {
-      label: '가드레일',
-      cells: [{ content: ['100코인 Sink 및 $2.99·$4.99 매출 잠식 여부 감시'], colSpan: 2 }],
+      label: '가드레일 · NS',
+      cells: [{ content: ['재방문/이탈률 · 기존 15코인 사용률 · ARPDAU(IAA+IAP 순증)'], colSpan: 2 }],
     },
   ],
-  footer: ['기존 번들 팝업 템플릿·진입부 RV SDK 재활용으로 클라·UI 공수 최소화'],
 };
 
 export const CARD_C2_STORY: CardData = {
   id: 'c2-story',
   kind: 'trailer-story',
-  label: '02-1 · 블런더 투 브릴리언트 (9개월 · 스팀 출시 예정)',
+  label: '02-1 · Blunder to Brilliant',
   labelTone: 'accent',
   title: '직접 제작·스팀 출시 준비 과정에서 잡은 밸런스',
   body: [
@@ -165,9 +187,6 @@ export const CARD_C2_STORY: CardData = {
     { text: '대량의 자동화 헤드리스 시뮬레이터', strong: true, tone: 'ink1' },
     '를 직접 만들어 데이터를 확인하며 수치를 다듬었습니다.',
   ],
-  trailerBtnLabel: '▶ 트레일러 영상',
-  editorBtnLabel: '영상 링크 설정',
-  placeholder: '트레일러 URL 붙여넣기',
 };
 
 export const CARD_C2_CHART: CardData = {
@@ -177,23 +196,29 @@ export const CARD_C2_CHART: CardData = {
   labelTone: 'slate',
   subtitle: '원하는 판 수를 설정해 돌리는 대량 헤드리스 시뮬레이션',
   chartKind: 'balance',
+  chartImage: {
+    src: synergyNetworkImg,
+    alt: 'Blunder to Brilliant 시너지 클러스터 네트워크 그래프',
+    caption: '시뮬레이션 기반 시너지 네트워크 그래프',
+  },
   media: {
-    src: chessSimulGif,
-    alt: '블런더 투 브릴리언트 자동화 헤드리스 시뮬레이터 구동 GIF',
-    toggleLabels: ['시뮬레이터 GIF', '전후 차트'],
+    src: chessSimulVideo,
+    poster: chessSimulPoster,
+    alt: 'Blunder to Brilliant 자동화 헤드리스 시뮬레이터 구동 영상',
+    toggleLabels: ['시뮬레이터 영상', '시너지 그래프'],
   },
 };
 
 export const CARD_C3_OVERVIEW: CardData = {
   id: 'c3-overview',
   kind: 'paragraphs',
-  label: '03-1 · 한글 워드 (3개월 · 기존 보드게임 Unity 구현)',
+  label: '03-1 · 한글 워드',
   labelTone: 'accent',
-  title: '원래 있던 보드게임을 Unity로 직접 구현한 시도',
+  title: '원래 있던 보드게임을 직접 구현한 시도',
   paragraphs: [
     [
       '원래 있던 오프라인 보드게임의 규칙과 재미를 ',
-      { text: 'Unity·C#으로 직접 구현', strong: true, tone: 'ink1' },
+      { text: '직접 디지털로 구현', strong: true, tone: 'ink1' },
       '해 봤습니다. 사람끼리 판정하던 규칙을 디지털로 옮기며 ',
       { text: '정답 외 유효 단어(보너스 단어) 판정', strong: true, tone: 'ink1' },
       '과 힌트 배분이 재미를 크게 좌우한다는 걸 겪었습니다.',
@@ -213,8 +238,8 @@ export const CARD_C3_TECH: CardData = {
       ' 사전 데이터를 불러와 입력 단어를 빠르게 대조하고 예외 케이스를 처리했습니다.',
     ],
     [
-      { text: '② PlayFab 리더보드:', strong: true, tone: 'ink1' },
-      ' 유저 점수 기록·순위표를 연동해 다시 접속할 동기를 만들었습니다.',
+      { text: '② Photon 멀티플레이:', strong: true, tone: 'ink1' },
+      ' 다른 유저와 대전할 수 있도록 온라인 멀티플레이를 구현했습니다.',
     ],
     [
       { text: '③ 멀티플레이 구현:', strong: true, tone: 'ink1' },
@@ -229,7 +254,7 @@ export const CARD_C3_SCREENS: CardData = {
   label: '03-3 · 한글 워드 실제 화면 캡처',
   labelTone: 'slate',
   slots: [
-    { imageKey: 'case3a', alt: '한글 워드 플레이', placeholderLines: ['+ 플레이 화면', '올리기'] },
+    { imageKey: 'case3a', alt: '한글 워드 플레이', poster: hangulPlayPoster, placeholderLines: ['+ 플레이 화면', '올리기'] },
     { imageKey: 'case3b', alt: '한글 워드 리더보드', placeholderLines: ['+ 리더보드·대전', '올리기'] },
   ],
 };
@@ -237,9 +262,9 @@ export const CARD_C3_SCREENS: CardData = {
 export const CARD_C4_STORY: CardData = {
   id: 'c4-story',
   kind: 'paragraphs',
-  label: '04-1 · ExamMaker (TypeScript · JSON)',
+  label: '04-1 · ExamMaker',
   labelTone: 'accent',
-  title: 'TypeScript와 JSON으로 만든 AI 시험지 툴',
+  title: 'AI가 만든 문제를 편집해 시험지로 출력하는 도구',
   paragraphs: [
     [
       { text: '만든 이유:', strong: true, tone: 'ink1' },
@@ -265,9 +290,10 @@ export const CARD_C4_FLOW: CardData = {
     ' TypeScript 타입으로 JSON 구조를 고정해 두면 AI 결과물이 틀어지지 않습니다. 게임의 이벤트·상품·다국어 테이블 초안 관리에도 똑같이 써먹을 수 있습니다.',
   ],
   media: {
-    src: exammakerGif,
-    alt: 'ExamMaker AI JSON 시험지 변환 및 인쇄 GIF',
-    toggleLabels: ['실행 GIF', 'JSON 구조'],
+    src: exammakerVideo,
+    poster: exammakerPoster,
+    alt: 'ExamMaker AI JSON 시험지 변환 및 인쇄 영상',
+    toggleLabels: ['실행 영상', 'JSON 구조'],
   },
 };
 

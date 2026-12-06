@@ -21,29 +21,56 @@ export interface ProfileData {
   githubUrl: string;
   githubDisplay: string;
   tools: string;
+  awards: { date: string; title: string }[];
   docSubtitle: string;
   controlsHint: string;
 }
 
+export interface EvidenceImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export type ProjectToolId =
+  | 'unity'
+  | 'vscode'
+  | 'gemini'
+  | 'codex'
+  | 'react'
+  | 'vite'
+  | 'photon'
+  | 'stove-login'
+  | 'github-copilot';
+
+export interface ProjectProfileData {
+  duration: string;
+  toolGroups: { label: string; tools: ProjectToolId[] }[];
+}
+
 export interface WireframeData {
-  progressText: string;
-  progressPercent: number;
-  branchNote?: string;
-  asis: {
-    title: string;
-    desc: string;
-    cta: string;
+  asisImage: EvidenceImage;
+  asisCaption: string;
+  popupTitle: string;
+  progressBadge: string;
+  progressSub: string;
+  timeLabel: string;
+  promptText: string;
+  retryLabel: string;
+  spender: {
+    tabLabel: string;
+    conditionTag: string;
+    coinCta: string;
+    note: string;
+    image?: EvidenceImage;
   };
-  tobeA: {
-    cardTitle: string;
-    docTitle: string;
-    cta: string;
-  };
-  tobeB: {
-    title: string;
-    badge: string;
-    desc: string;
-    cta: string;
+  nonSpender: {
+    tabLabel: string;
+    conditionTag: string;
+    coinCta: string;
+    rvCta: string;
+    note: string;
+    image?: EvidenceImage;
   };
 }
 
@@ -114,14 +141,17 @@ export type CardData =
       title?: string;
       boxPadding?: 'lg' | 'md';
       boxes: { heading: string; headingTone: Tone; body: string }[];
+      evidenceImages?: EvidenceImage[];
       footer?: RichText;
     })
   | (CardBase & {
       kind: 'chart';
       subtitle: string;
       chartKind: ChartKind;
+      chartImage?: EvidenceImage;
       media?: {
         src: string;
+        poster?: string;
         alt: string;
         toggleLabels: [string, string];
       };
@@ -145,9 +175,6 @@ export type CardData =
       kind: 'trailer-story';
       title: string;
       body: RichText;
-      trailerBtnLabel: string;
-      editorBtnLabel: string;
-      placeholder: string;
     })
   | (CardBase & {
       kind: 'paragraphs';
@@ -156,7 +183,7 @@ export type CardData =
     })
   | (CardBase & {
       kind: 'screens';
-      slots: { imageKey: 'case3a' | 'case3b'; alt: string; placeholderLines: [string, string] }[];
+      slots: { imageKey: 'case3a' | 'case3b'; alt: string; poster?: string; placeholderLines: [string, string] }[];
     })
   | (CardBase & {
       kind: 'code';
@@ -164,6 +191,7 @@ export type CardData =
       note: RichText;
       media?: {
         src: string;
+        poster?: string;
         alt: string;
         toggleLabels: [string, string];
       };
@@ -190,44 +218,42 @@ export interface Case01Doc {
   overviewItems: { label: string; text: string }[];
   coreValueTitle: string;
   coreValues: { heading: string; body: string }[];
-  diagnosisTitle: string;
-  diagnosisItems: { heading: string; phenomenon: string; problem: string }[];
-  skuChartTitle: string;
-  skuChartNote: string;
+  shopEvidence: EvidenceImage;
+  bottleneckTitle: string;
+  bottleneckRule: string;
+  bottlenecks: { heading: string; body: string }[];
+  bottleneckEvidence: EvidenceImage[];
   benchmarkTitle: string;
   benchmarkIntro: string;
   benchmarkHeaders: { text: string; tone?: Tone }[];
   benchmarkRows: { label: string; cells: RichText[] }[];
-  benchmarkConclusion: string;
+  proposalTitle: string;
+  proposalIntro: string;
+  proposals: { heading: string; headingTone: Tone; body: RichText }[];
   wireframeTitle: string;
   wireframe: WireframeData;
-  funnelTitle: string;
-  funnelIntro: string;
-  funnelSteps: { heading: string; headingTone: Tone; body: RichText }[];
-  pricingTitle: string;
-  pricingItems: { heading: string; body: RichText }[];
   specTitle: string;
   specHeaders: { text: string }[];
   specRows: { label: string; cells: RichText[] }[];
   abTitle: string;
   abHeaders: { text: string }[];
   abRows: { label: string; labelTone?: Tone; cells: RichText[] }[];
-  effectsTitle: string;
-  effectsItems: { heading: string; headingTone: Tone; body: string }[];
 }
 
 export interface Case02Doc {
   id: 'case-02';
   label: string;
   title: string;
-  trailerBtnLabel: string;
-  editorBtnLabel: string;
-  trailerPlaceholder: string;
   body: RichText;
   simulatorMediaTitle: string;
   simulatorMediaSrc: string;
+  simulatorMediaPoster?: string;
   simulatorMediaCaption: string;
+  gameplayVideoTitle: string;
+  gameplayVideoId: string;
   chartTitle: string;
+  chartImage: EvidenceImage;
+  profile: ProjectProfileData;
 }
 
 export interface Case03Doc {
@@ -235,8 +261,9 @@ export interface Case03Doc {
   label: string;
   title: string;
   intro: string;
+  profile: ProjectProfileData;
   pillars: { heading: string; body: string }[];
-  uploadSlots: { imageKey: 'case3a' | 'case3b'; alt: string; placeholder: string }[];
+  uploadSlots: { imageKey: 'case3a' | 'case3b'; alt: string; poster?: string; placeholder: string }[];
 }
 
 export interface Case04Doc {
@@ -244,8 +271,10 @@ export interface Case04Doc {
   label: string;
   title: string;
   intro: RichText;
+  profile: ProjectProfileData;
   demoMediaTitle: string;
   demoMediaSrc: string;
+  demoMediaPoster?: string;
   demoMediaCaption: string;
   callouts: { heading: string; headingTone: Tone; body: string }[];
 }

@@ -4,7 +4,7 @@ const NAV_BLOCKS = [
   { id: 'b1-1', desktop: '1-1', mobile: '1-1' },
   { id: 'b1-2', desktop: '1-2', mobile: '1-2' },
   { id: 'b1-3', desktop: '1-3', mobile: '1-3' },
-  { id: 'b2', desktop: '2 블런더', mobile: '2' },
+  { id: 'b2', desktop: '2 Blunder', mobile: '2' },
   { id: 'b3', desktop: '3 한글워드', mobile: '3' },
   { id: 'b4', desktop: '4 ExamMaker', mobile: '4' },
 ];
@@ -109,9 +109,9 @@ export function GameHud() {
           <button
             type="button"
             onClick={enterDocumentMode}
-            className="action-btn action-btn-dark px-2.5 py-1 text-[10.5px] sm:text-[11px]"
+            className="action-btn action-btn-accent px-2.5 py-1 text-[10.5px] sm:text-[11px]"
           >
-            문서/PDF
+            전체 문서
           </button>
         </div>
       </div>

@@ -1,21 +1,26 @@
 import { create } from 'zustand';
-import hangulPlayGif from '../assets/hangul-play.gif';
-import hangulRankingPng from '../assets/hangul-ranking.png';
+import hangulPlayVideo from '../assets/hangul-play.mp4';
+import hangulRankingImg from '../assets/hangul-ranking.jpg';
 import { pauseMainBgm, playMainBgm, setSoundEnabled } from '../game/audio';
 import { engine } from '../game/engineInstance';
 import type { GameMode, HudStats, PlayerPower, SheetId } from '../game/types';
 
-export type TrailerPrefix = 'world' | 'reader' | 'doc';
-export type ImageKey = 'profile' | 'case3a' | 'case3b';
+export type ImageKey = 'case3a' | 'case3b';
+export type WireframeSegment = 'spender' | 'nonspender';
+
+export interface LightboxImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
 
 interface AppState {
   soundOn: boolean;
   readZoom: boolean;
   wireframe: 'asis' | 'tobe';
-  trailerUrl: string;
-  trailerEditors: Record<TrailerPrefix, boolean>;
-  images: Partial<Record<ImageKey, string>>;
-  editMode: boolean;
+  wireframeSegment: WireframeSegment;
+  lightbox: LightboxImage | null;
+  images: Record<ImageKey, string>;
   documentMode: boolean;
   modalSheet: SheetId | null;
   modalReturnMode: GameMode;
@@ -32,18 +37,15 @@ interface AppState {
   toggleSound: () => void;
   toggleReadZoom: () => void;
   copyText: (text: string) => void;
-  openTrailerLink: () => void;
-  toggleTrailerEditor: (prefix: TrailerPrefix) => void;
-  saveTrailerUrl: (value: string) => void;
   setWireframe: (mode: 'asis' | 'tobe') => void;
-  setImage: (key: ImageKey, file: File | undefined) => void;
-  toggleEditMode: () => void;
+  setWireframeSegment: (seg: WireframeSegment) => void;
+  openLightbox: (item: LightboxImage) => void;
+  closeLightbox: () => void;
   openPortfolioModal: (sectionId: SheetId) => void;
   openCoverLetter: () => void;
   closePortfolioModal: () => void;
   enterDocumentMode: () => void;
   exitDocumentMode: () => void;
-  preparePrint: () => void;
   openCardReader: (cardId?: string) => void;
   stepCardReader: (delta: number) => void;
   openReaderFullSheet: () => void;
@@ -60,13 +62,12 @@ export const useAppStore = create<AppState>((set, get) => ({
   soundOn: true,
   readZoom: true,
   wireframe: 'tobe',
-  trailerUrl: '',
-  trailerEditors: { world: false, reader: false, doc: false },
+  wireframeSegment: 'spender',
+  lightbox: null,
   images: {
-    case3a: hangulPlayGif,
-    case3b: hangulRankingPng,
+    case3a: hangulPlayVideo,
+    case3b: hangulRankingImg,
   },
-  editMode: false,
   documentMode: false,
   modalSheet: null,
   modalReturnMode: 'PLAYING',
@@ -139,55 +140,20 @@ export const useAppStore = create<AppState>((set, get) => ({
     }
   },
 
-  openTrailerLink: () => {
-    const { trailerUrl } = get();
-    if (trailerUrl && /^https?:\/\//i.test(trailerUrl)) {
-      window.open(trailerUrl, '_blank', 'noopener,noreferrer');
-    } else {
-      get().showToast('아직 트레일러 링크가 없습니다. [영상 링크 설정]에서 입력해 주세요!');
-      set({ trailerEditors: { world: true, reader: true, doc: true } });
-    }
-  },
-
-  toggleTrailerEditor: (prefix: TrailerPrefix) => {
-    set((s) => ({
-      trailerEditors: {
-        ...s.trailerEditors,
-        [prefix]: !s.trailerEditors[prefix],
-      },
-    }));
-  },
-
-  saveTrailerUrl: (value: string) => {
-    const val = value.trim();
-    const normalized = val ? (/^https?:\/\//i.test(val) ? val : 'https://' + val) : '';
-    set({
-      trailerUrl: normalized,
-      trailerEditors: { world: false, reader: false, doc: false },
-    });
-    get().showToast(normalized ? '트레일러 링크를 저장했습니다!' : '트레일러 링크를 비웠습니다.');
-  },
-
   setWireframe: (mode: 'asis' | 'tobe') => {
     set({ wireframe: mode });
   },
 
-  setImage: (key: ImageKey, file: File | undefined) => {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const result = typeof e.target?.result === 'string' ? e.target.result : undefined;
-      if (!result) return;
-      set((s) => ({ images: { ...s.images, [key]: result } }));
-      get().showToast(key === 'profile' ? '프로필 사진을 적용했습니다.' : '이미지를 올렸습니다.');
-    };
-    reader.readAsDataURL(file);
+  setWireframeSegment: (seg: WireframeSegment) => {
+    set({ wireframeSegment: seg });
   },
 
-  toggleEditMode: () => {
-    const next = !get().editMode;
-    set({ editMode: next });
-    get().showToast(next ? '문구 수정 모드 ON — 텍스트를 클릭해 바로 편집하세요.' : '문구 수정을 마쳤습니다.');
+  openLightbox: (item: LightboxImage) => {
+    set({ lightbox: item });
+  },
+
+  closeLightbox: () => {
+    set({ lightbox: null });
   },
 
   openPortfolioModal: (sectionId: SheetId) => {
@@ -224,19 +190,9 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   exitDocumentMode: () => {
     engine.game.mode = 'PLAYING';
-    set({ editMode: false, documentMode: false });
+    set({ documentMode: false });
     if (!engine.game.flagCleared) playMainBgm(false);
     requestAnimationFrame(() => engine.resize());
-  },
-
-  preparePrint: () => {
-    set({ editMode: false });
-    if (!get().documentMode) {
-      get().enterDocumentMode();
-      setTimeout(() => window.print(), 250);
-    } else {
-      window.print();
-    }
   },
 
   openCardReader: (cardId?: string) => {

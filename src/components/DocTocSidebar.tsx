@@ -19,7 +19,7 @@ const MAJOR_SECTIONS: MajorSectionSpec[] = [
   { id: 'sheet-profile', label: '프로필', defaultSub: 1 },
   { id: 'sheet-coverletter', label: '자기소개서', defaultSub: 4 },
   { id: 'sheet-case-01', label: '01 · Word Cookies!®', defaultSub: 6 },
-  { id: 'sheet-case-02', label: '02 · 블런더 투 브릴리언트', defaultSub: 3 },
+  { id: 'sheet-case-02', label: '02 · Blunder to Brilliant', defaultSub: 3 },
   { id: 'sheet-case-03', label: '03 · 한글 워드', defaultSub: 4 },
   { id: 'sheet-case-04', label: '04 · ExamMaker', defaultSub: 2 },
   { id: 'sheet-closing', label: '마무리', defaultSub: 0 },
@@ -189,14 +189,16 @@ export function DocTocSidebar() {
         </nav>
       </aside>
 
-      <button
-        id="doc-back-game-btn"
-        type="button"
-        onClick={exitDocumentMode}
-        className="action-btn action-btn-dark fixed bottom-5 right-5 z-40 shadow-md no-print"
-      >
-        ← 2D 게임으로
-      </button>
+      <div className="fixed bottom-5 right-5 z-40 no-print">
+        <button
+          id="doc-back-game-btn"
+          type="button"
+          onClick={exitDocumentMode}
+          className="action-btn action-btn-dark shadow-md"
+        >
+          ← 2D 게임으로
+        </button>
+      </div>
     </>
   );
 }

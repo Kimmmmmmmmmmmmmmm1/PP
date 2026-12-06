@@ -6,6 +6,106 @@ export const GOAL_FLAG_X = 8247;
 export const CASTLE_X = GOAL_FLAG_X + 126;
 export const CASTLE_DOOR_X = CASTLE_X + 84;
 
+export interface SectionBackdrop {
+  id: string;
+  tag: string;
+  title: string;
+  sub: string;
+  startX: number;
+  endX: number;
+  centerX: number;
+  y: number;
+  titleSize: number;
+  isLatinTitle: boolean;
+}
+
+export const SECTION_BACKDROPS: SectionBackdrop[] = [
+  {
+    id: '1-1',
+    tag: 'STAGE 1-1',
+    title: 'WORD COOKIES!',
+    sub: '역기획 · 현황 & 병목',
+    startX: 0,
+    endX: 620,
+    centerX: 390,
+    y: 205,
+    titleSize: 58,
+    isLatinTitle: true,
+  },
+  {
+    id: '1-2',
+    tag: 'STAGE 1-2',
+    title: 'WORD COOKIES!',
+    sub: '경쟁 분석 & 개선 제안',
+    startX: 1545,
+    endX: 1845,
+    centerX: 1740,
+    y: 195,
+    titleSize: 58,
+    isLatinTitle: true,
+  },
+  {
+    id: '1-3',
+    tag: 'STAGE 1-3',
+    title: 'WORD COOKIES!',
+    sub: '화면 비교 & A/B 스펙',
+    startX: 2790,
+    endX: 3100,
+    centerX: 2990,
+    y: 180,
+    titleSize: 58,
+    isLatinTitle: true,
+  },
+  {
+    id: '2',
+    tag: 'STAGE 02',
+    title: 'BLUNDER TO BRILLIANT',
+    sub: '체스 로그라이크 · 밸런싱',
+    startX: 4015,
+    endX: 4305,
+    centerX: 4205,
+    y: 200,
+    titleSize: 44,
+    isLatinTitle: true,
+  },
+  {
+    id: '3',
+    tag: 'STAGE 03',
+    title: '한글 워드',
+    sub: '보드게임 UNITY 구현',
+    startX: 5210,
+    endX: 5530,
+    centerX: 5415,
+    y: 125,
+    titleSize: 86,
+    isLatinTitle: false,
+  },
+  {
+    id: '4',
+    tag: 'STAGE 04',
+    title: 'EXAMMAKER',
+    sub: 'TYPESCRIPT · AI JSON 툴',
+    startX: 6830,
+    endX: 7150,
+    centerX: 7035,
+    y: 180,
+    titleSize: 62,
+    isLatinTitle: true,
+  },
+  {
+    id: 'clear',
+    tag: 'FINAL STAGE',
+    title: 'STAGE CLEAR',
+    sub: '마무리 & 연락처',
+    startX: 8075,
+    endX: 8600,
+    centerX: 8340,
+    y: 165,
+    titleSize: 58,
+    isLatinTitle: true,
+  },
+];
+
 export interface LevelData {
   groundSegments: Solid[];
   enemies: Enemy[];
@@ -50,7 +150,7 @@ export function createLevel(): LevelData {
     {
       id: 'b1-1',
       num: '1-1',
-      label: 'Word Cookies! 진단·SKU',
+      label: 'Word Cookies! 현황·병목',
       groundBox: false,
       itemType: 'mushroom',
       itemSpawned: false,
@@ -64,8 +164,8 @@ export function createLevel(): LevelData {
       respawnX: 485,
       respawnY: 485 - 56,
       cards: [
-        { id: 'c1-diag', title: 'Word Cookies!® 직접 플레이 분석', sheetId: 'case-01', x: 765, y: 382, w: 350, h: 222, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
-        { id: 'c1-sku', title: '미국 앱스토어 소액 가격대 비교', sheetId: 'case-01', x: 1145, y: 348, w: 355, h: 242, chartType: 'sku', slateRail: true, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
+        { id: 'c1-diag', title: '현황 진단 & Core Value', sheetId: 'case-01', x: 765, y: 382, w: 350, h: 222, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
+        { id: 'c1-sku', title: '실측 병목 발견 (힌트 vs 오븐 레이스)', sheetId: 'case-01', x: 1145, y: 348, w: 355, h: 242, slateRail: true, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
       ],
     },
     {
@@ -86,13 +186,13 @@ export function createLevel(): LevelData {
       respawnY: 460 - 56,
       cards: [
         { id: 'c1-bench', title: '글로벌 퍼즐 3종 비교', sheetId: 'case-01', x: 1985, y: 358, w: 365, h: 244, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
-        { id: 'c1-sol', title: '개선 제안 & 기대 효과', sheetId: 'case-01', x: 2380, y: 332, w: 365, h: 248, slateRail: true, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
+        { id: 'c1-sol', title: '개선 제안 (점증 코인·격리 RV)', sheetId: 'case-01', x: 2380, y: 332, w: 365, h: 248, slateRail: true, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
       ],
     },
     {
       id: 'b1-3',
       num: '1-3',
-      label: 'Word Cookies! 시안·스펙',
+      label: 'Word Cookies! 화면·스펙',
       groundBox: false,
       itemType: 'star',
       itemSpawned: false,
@@ -106,14 +206,14 @@ export function createLevel(): LevelData {
       respawnX: 2940,
       respawnY: 415 - 56,
       cards: [
-        { id: 'c1-wf', title: '인게임 화면 비교', sheetId: 'case-01', x: 3240, y: 312, w: 340, h: 284, slateRail: true, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
-        { id: 'c1-spec', title: '개발·디자인팀 협의 조건표', sheetId: 'case-01', x: 3610, y: 345, w: 355, h: 244, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
+        { id: 'c1-wf', title: '오븐 레이스 As-Is / To-Be', sheetId: 'case-01', x: 3240, y: 312, w: 340, h: 284, slateRail: true, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
+        { id: 'c1-spec', title: '협업 스펙 & A/B 검증 지표', sheetId: 'case-01', x: 3610, y: 345, w: 355, h: 244, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
       ],
     },
     {
       id: 'b2',
       num: '2',
-      label: '블런더 투 브릴리언트',
+      label: 'Blunder to Brilliant',
       groundBox: false,
       itemType: 'mushroom',
       itemSpawned: false,
@@ -127,8 +227,8 @@ export function createLevel(): LevelData {
       respawnX: 4135,
       respawnY: 480 - 56,
       cards: [
-        { id: 'c2-story', title: '블런더 투 브릴리언트 제작·스팀 출시 준비', sheetId: 'case-02', x: 4445, y: 392, w: 345, h: 222, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
-        { id: 'c2-chart', title: '시뮬레이션 밸런스 조정 전후', sheetId: 'case-02', x: 4820, y: 326, w: 345, h: 242, chartType: 'balance', slateRail: true, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
+        { id: 'c2-story', title: 'Blunder to Brilliant 제작·스팀 출시 준비', sheetId: 'case-02', x: 4445, y: 392, w: 345, h: 222, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
+        { id: 'c2-chart', title: '시뮬레이션 기반 시너지 네트워크 그래프', sheetId: 'case-02', x: 4820, y: 326, w: 345, h: 242, chartType: 'balance', slateRail: true, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
       ],
     },
     {
@@ -148,7 +248,7 @@ export function createLevel(): LevelData {
       respawnX: 5360,
       respawnY: 320 - 56,
       cards: [
-        { id: 'c3-overview', title: '기존 보드게임 Unity 구현 배경', sheetId: 'case-03', x: 5670, y: 298, w: 350, h: 236, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
+        { id: 'c3-overview', title: '한글 워드 제작 배경', sheetId: 'case-03', x: 5670, y: 298, w: 350, h: 236, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
         { id: 'c3-tech', title: '단어 검증·리더보드·멀티플레이', sheetId: 'case-03', x: 6050, y: 330, w: 365, h: 244, slateRail: true, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
         { id: 'c3-screens', title: '한글 워드 실제 화면 캡처', sheetId: 'case-03', x: 6445, y: 308, w: 340, h: 240, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
       ],
@@ -170,7 +270,7 @@ export function createLevel(): LevelData {
       respawnX: 6950,
       respawnY: 405 - 56,
       cards: [
-        { id: 'c4-story', title: 'ExamMaker (TypeScript · JSON)', sheetId: 'case-04', x: 7290, y: 338, w: 360, h: 244, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
+        { id: 'c4-story', title: 'ExamMaker 제작 배경', sheetId: 'case-04', x: 7290, y: 338, w: 360, h: 244, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
         { id: 'c4-flow', title: 'JSON 구조와 실무 활용', sheetId: 'case-04', x: 7680, y: 316, w: 350, h: 248, slateRail: true, spawnState: 'idle', spawnDelay: 0, spawnProgress: 0, standDip: 0, playerStanding: false },
       ],
     },

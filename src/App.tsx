@@ -1,27 +1,30 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { CardReader } from './components/CardReader';
 import { GameHud } from './components/GameHud';
 import { GameStage } from './components/GameStage';
+import { ImageLightbox } from './components/ImageLightbox';
 import { IntroOverlay } from './components/IntroOverlay';
-import { PortfolioShell } from './components/PortfolioShell';
 import { Toast } from './components/Toast';
 import { TouchControls } from './components/TouchControls';
 import { engine } from './game/engineInstance';
 import { useAppStore } from './store/appStore';
+import { preloadPortfolioShell, scheduleBackgroundPreload } from './utils/mediaPreloader';
+
+const LazyPortfolioShell = lazy(() =>
+  preloadPortfolioShell().then((m) => ({ default: m.PortfolioShell }))
+);
 
 export function App() {
   const documentMode = useAppStore((s) => s.documentMode);
-  const editMode = useAppStore((s) => s.editMode);
+  const modalSheet = useAppStore((s) => s.modalSheet);
+
+  useEffect(() => scheduleBackgroundPreload(), []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('document-mode', documentMode);
     document.body.classList.toggle('game-active', !documentMode);
     document.body.classList.toggle('document-mode', documentMode);
   }, [documentMode]);
-
-  useEffect(() => {
-    document.body.classList.toggle('edit-mode', editMode);
-  }, [editMode]);
 
   useEffect(() => {
     const isEditableTarget = (target: EventTarget | null): boolean => {
@@ -78,6 +81,10 @@ export function App() {
       if (target && (target.tagName === 'INPUT' || target.isContentEditable)) return;
 
       if (e.key === 'Escape') {
+        if (state.lightbox) {
+          state.closeLightbox();
+          return;
+        }
         if (engine.game.mode === 'READER') {
           state.closeCardReader();
           return;
@@ -148,7 +155,12 @@ export function App() {
       <IntroOverlay />
       <TouchControls />
       <CardReader />
-      <PortfolioShell />
+      {(documentMode || modalSheet !== null) && (
+        <Suspense fallback={null}>
+          <LazyPortfolioShell />
+        </Suspense>
+      )}
+      <ImageLightbox />
     </>
   );
 }

@@ -12,20 +12,21 @@ let sfxSynth: InstanceType<ToneModule['PolySynth']> | null = null;
 let goalAudio: HTMLAudioElement | null = null;
 let mainAudio: HTMLAudioElement | null = null;
 let mainBgmWanted = false;
+let gameplayVideoPlaying = false;
 
 export function setSoundEnabled(enabled: boolean): void {
   soundEnabled = enabled;
   if (!enabled) {
     pauseMainBgm(false);
     stopGoalBgm();
-  } else if (mainBgmWanted) {
+  } else if (mainBgmWanted && !gameplayVideoPlaying) {
     playMainBgm(false);
   }
 }
 
 export function playMainBgm(reset = false): void {
   mainBgmWanted = true;
-  if (!soundEnabled) return;
+  if (!soundEnabled || gameplayVideoPlaying) return;
   try {
     if (!mainAudio) {
       mainAudio = new Audio(mainBgmUrl);
@@ -59,6 +60,16 @@ export function stopMainBgm(): void {
     }
   } catch {
     // ignore audio failure
+  }
+}
+
+export function setGameplayVideoPlaying(playing: boolean): void {
+  const wasPlaying = gameplayVideoPlaying;
+  gameplayVideoPlaying = playing;
+  if (playing) {
+    pauseMainBgm(false);
+  } else if (wasPlaying && soundEnabled && mainBgmWanted) {
+    playMainBgm(false);
   }
 }
 

@@ -1,11 +1,10 @@
+import profilePhotoImg from '../assets/profile-photo.jpg';
 import { PROFILE_DATA } from '../data/profile';
 import { useAppStore } from '../store/appStore';
 
 export function IntroOverlay() {
   const introVisible = useAppStore((s) => s.introVisible);
   const documentMode = useAppStore((s) => s.documentMode);
-  const profileImg = useAppStore((s) => s.images.profile);
-  const setImage = useAppStore((s) => s.setImage);
   const copyText = useAppStore((s) => s.copyText);
   const startGameFromIntro = useAppStore((s) => s.startGameFromIntro);
   const openCoverLetter = useAppStore((s) => s.openCoverLetter);
@@ -24,24 +23,14 @@ export function IntroOverlay() {
         style={{ boxShadow: '0 6px 0 #000000', borderRadius: '8px', touchAction: 'pan-y', WebkitOverflowScrolling: 'touch' }}
       >
         <div className="flex items-center gap-4">
-          <label className="upload-slot relative w-14 h-14 sm:w-16 sm:h-16 flex flex-col items-center justify-center cursor-pointer overflow-hidden shrink-0 rounded-lg border border-black/15">
-            <input
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={(e) => setImage('profile', e.target.files?.[0])}
+          <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-xl border border-black/15 bg-white overflow-hidden shrink-0">
+            <img
+              src={profilePhotoImg}
+              alt={`${PROFILE_DATA.name} 프로필 사진`}
+              className="w-full h-full object-cover object-top"
             />
-            {profileImg ? (
-              <img src={profileImg} className="w-full h-full object-cover" alt={`${PROFILE_DATA.name} 프로필 사진`} />
-            ) : (
-              <span className="text-[11px] font-semibold text-center leading-tight" style={{ color: 'var(--ink-3)' }}>
-                사진
-                <br />
-                추가
-              </span>
-            )}
-          </label>
-          <div className="min-w-0 flex-1">
+          </div>
+          <div className="min-w-0">
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight leading-tight">{PROFILE_DATA.name}</h1>
             <p className="text-xs sm:text-sm mt-0.5 font-medium" style={{ color: 'var(--ink-2)' }}>
               {PROFILE_DATA.affiliation} · {PROFILE_DATA.period}
@@ -65,6 +54,14 @@ export function IntroOverlay() {
           <div className="flex justify-between gap-2">
             <dt style={{ color: 'var(--ink-3)' }}>연락처</dt>
             <dd className="font-semibold tabular">{PROFILE_DATA.phone}</dd>
+          </div>
+          <div className="flex justify-between gap-2 sm:col-span-2">
+            <dt style={{ color: 'var(--ink-3)' }}>수상</dt>
+            <dd className="font-medium text-right" style={{ color: 'var(--ink-2)' }}>
+              {PROFILE_DATA.awards.map((a) => (
+                <p key={a.title}>{a.title}</p>
+              ))}
+            </dd>
           </div>
           <div className="flex justify-between gap-2">
             <dt style={{ color: 'var(--ink-3)' }}>GitHub</dt>
@@ -99,7 +96,7 @@ export function IntroOverlay() {
           <button type="button" onClick={openCoverLetter} className="action-btn action-btn-slate py-2.5 px-3.5 text-xs">
             자소서
           </button>
-          <button type="button" onClick={enterDocumentMode} className="action-btn paper-recessed py-2.5 px-3.5 text-xs">
+          <button type="button" onClick={enterDocumentMode} className="action-btn action-btn-accent py-2.5 px-3.5 text-xs">
             전체 문서
           </button>
         </div>

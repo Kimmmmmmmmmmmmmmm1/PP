@@ -8,7 +8,7 @@ export type SheetId =
   | 'case-04'
   | 'closing';
 
-export type ChartKind = 'sku' | 'balance';
+export type ChartKind = 'balance';
 
 export type SpawnState = 'idle' | 'queued' | 'spawning' | 'ready';
 
