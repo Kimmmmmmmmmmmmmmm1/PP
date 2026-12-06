@@ -135,11 +135,11 @@ export function PortfolioShell() {
                   </tbody>
                 </table>
               </div>
-              <div className="w-36 h-48 sm:w-40 sm:h-52 rounded-md bg-white overflow-hidden shrink-0">
+              <div className="w-40 h-[216px] sm:w-44 sm:h-[234px] rounded-md bg-white overflow-hidden shrink-0">
                 <img
                   src={profilePhotoImg}
                   alt={`${PROFILE_DATA.name} 프로필 사진`}
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top -scale-x-100"
                   decoding="async"
                 />
               </div>

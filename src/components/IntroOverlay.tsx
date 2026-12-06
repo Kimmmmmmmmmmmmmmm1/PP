@@ -30,11 +30,11 @@ export function IntroOverlay() {
         }}
       >
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-lg bg-white overflow-hidden shrink-0">
+          <div className="w-[72px] h-[72px] sm:w-20 sm:h-20 rounded-lg bg-white overflow-hidden shrink-0">
             <img
               src={profilePhotoImg}
               alt={`${PROFILE_DATA.name} 프로필 사진`}
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover object-top -scale-x-100"
             />
           </div>
           <div className="min-w-0">
