@@ -19,11 +19,18 @@ export function IntroOverlay() {
     >
       <div
         id="intro-card-box"
-        className="pointer-events-auto w-full max-w-[500px] paper-card p-6 sm:p-7 space-y-4 max-h-[82dvh] overflow-y-auto border-2 border-black"
-        style={{ boxShadow: '0 6px 0 #000000', borderRadius: '8px', touchAction: 'pan-y', WebkitOverflowScrolling: 'touch' }}
+        className="pointer-events-auto w-full max-w-[500px] paper-card p-6 sm:p-7 space-y-4 max-h-[82dvh] overflow-y-auto"
+        style={{
+          backgroundColor: 'rgba(255,255,255,0.94)',
+          backdropFilter: 'blur(10px)',
+          boxShadow: '0 18px 48px rgba(22,21,19,0.18)',
+          borderRadius: '16px',
+          touchAction: 'pan-y',
+          WebkitOverflowScrolling: 'touch',
+        }}
       >
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-xl border border-black/15 bg-white overflow-hidden shrink-0">
+          <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-lg bg-white overflow-hidden shrink-0">
             <img
               src={profilePhotoImg}
               alt={`${PROFILE_DATA.name} 프로필 사진`}
@@ -91,7 +98,7 @@ export function IntroOverlay() {
 
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <button type="button" onClick={startGameFromIntro} className="game-btn game-btn-jump flex-1 py-2.5 px-4 text-sm">
-            게임 시작 →
+            게임 시작
           </button>
           <button type="button" onClick={openCoverLetter} className="action-btn action-btn-slate py-2.5 px-3.5 text-xs">
             자소서

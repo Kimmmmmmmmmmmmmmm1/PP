@@ -37,7 +37,6 @@ export type ItemType = 'mushroom' | 'flower' | 'star';
 
 export interface QBlock {
   id: string;
-  num: string;
   label: string;
   groundBox: boolean;
   itemType: ItemType;

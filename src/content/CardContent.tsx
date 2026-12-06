@@ -43,7 +43,6 @@ export function CardContent({ card, mode }: CardContentProps) {
       크게 읽기
     </button>
   );
-  const tLabel = isR ? 'text-xs font-bold' : 'text-[10.5px] font-bold';
   const tTitle = isR ? 'text-lg sm:text-xl font-bold leading-snug' : 'text-[13px] font-bold leading-snug';
   const tBody = isR ? 'text-sm leading-relaxed' : 'text-[10.8px] leading-[1.48]';
 
@@ -53,11 +52,10 @@ export function CardContent({ card, mode }: CardContentProps) {
         const hasImages = Boolean(data.evidenceImages && data.evidenceImages.length > 0);
         return (
           <>
-            <div className="flex items-center justify-between gap-2 shrink-0">
-              <span className={tLabel} style={{ color: TONE_COLOR[data.labelTone] }}>{data.label}</span>
+            <div className="flex items-start justify-between gap-2 shrink-0">
+              <h3 className={`${tTitle} min-w-0`}>{data.title}</h3>
               {readBtn}
             </div>
-            {data.title && <h3 className={`${tTitle} shrink-0`}>{data.title}</h3>}
             {hasImages && data.evidenceImages ? (
               isR ? (
                 <div className="space-y-3">
@@ -76,7 +74,7 @@ export function CardContent({ card, mode }: CardContentProps) {
                         <button
                           type="button"
                           onClick={() => openLightbox(img)}
-                          className="w-full h-60 rounded-lg border border-black/10 bg-[#F5F4F0] p-1.5 flex items-center justify-center overflow-hidden cursor-zoom-in"
+                          className="w-full h-60 flex items-center justify-center overflow-hidden cursor-zoom-in"
                           title="클릭하여 크게 보기"
                         >
                           <img src={img.src} alt={img.alt} className="w-full h-full object-contain" decoding="async" />
@@ -142,10 +140,8 @@ export function CardContent({ card, mode }: CardContentProps) {
         const showMedia = Boolean(data.media && chartViewMode === 'media');
         return (
           <>
-            <div className="flex items-center justify-between gap-1.5 shrink-0">
-              <span className={`${tLabel} truncate`} style={{ color: TONE_COLOR[data.labelTone] }}>
-                {data.label}
-              </span>
+            <div className="flex items-start justify-between gap-1.5 shrink-0">
+              <h3 className={`${tTitle} min-w-0 truncate`}>{data.title}</h3>
               <div className="flex items-center gap-1 shrink-0">
                 {data.media && (
                   <div className="wf-switch">
@@ -175,7 +171,7 @@ export function CardContent({ card, mode }: CardContentProps) {
               <div
                 className={
                   isR
-                    ? 'rounded-lg overflow-hidden border border-black/10'
+                    ? 'overflow-hidden'
                     : 'flex-1 min-h-0 rounded-lg overflow-hidden border border-black/10 flex items-center justify-center'
                 }
                 style={{ backgroundColor: '#1B1A17' }}
@@ -192,7 +188,7 @@ export function CardContent({ card, mode }: CardContentProps) {
                 <div
                   className={
                     isR
-                      ? 'relative w-full h-[270px] rounded-lg overflow-hidden border border-black/10'
+                      ? 'relative w-full h-[270px] overflow-hidden'
                       : 'flex-1 min-h-0 rounded-lg overflow-hidden border border-black/10 flex items-center justify-center'
                   }
                   style={{ backgroundColor: '#1B1A17' }}
@@ -217,8 +213,8 @@ export function CardContent({ card, mode }: CardContentProps) {
       case 'table':
         return (
           <>
-            <div className="flex items-center justify-between gap-2 shrink-0">
-              <span className={tLabel} style={{ color: TONE_COLOR[data.labelTone] }}>{data.label}</span>
+            <div className="flex items-start justify-between gap-2 shrink-0">
+              <h3 className={`${tTitle} min-w-0`}>{data.title}</h3>
               {readBtn}
             </div>
             {data.intro && (
@@ -270,8 +266,8 @@ export function CardContent({ card, mode }: CardContentProps) {
         const seg = wireframeSegment === 'spender' ? wf.spender : wf.nonSpender;
         return (
           <>
-            <div className="flex items-center justify-between gap-1.5 shrink-0">
-              <span className={`${tLabel} truncate`} style={{ color: TONE_COLOR[data.labelTone] }}>{data.label}</span>
+            <div className="flex items-start justify-between gap-1.5 shrink-0">
+              <h3 className={`${tTitle} min-w-0 truncate`}>{data.title}</h3>
               <div className="flex items-center gap-1 shrink-0">
                 <div className="wf-switch">
                   <button
@@ -299,7 +295,7 @@ export function CardContent({ card, mode }: CardContentProps) {
                   onClick={() => openLightbox(wf.asisImage)}
                   className={
                     isR
-                      ? 'w-full h-72 rounded-lg border border-black/10 bg-[#F5F4F0] p-1.5 flex items-center justify-center overflow-hidden cursor-zoom-in'
+                      ? 'w-full h-72 flex items-center justify-center overflow-hidden cursor-zoom-in'
                       : 'flex-1 min-h-0 rounded-lg border border-black/10 bg-[#F5F4F0] p-1 flex items-center justify-center overflow-hidden cursor-zoom-in'
                   }
                   title="클릭하여 실측 화면 확대"
@@ -333,7 +329,7 @@ export function CardContent({ card, mode }: CardContentProps) {
                   onClick={() => openLightbox(seg.image!)}
                   className={
                     isR
-                      ? 'w-full h-72 rounded-lg border border-black/10 bg-[#F5F4F0] p-1.5 flex items-center justify-center overflow-hidden cursor-zoom-in'
+                      ? 'w-full h-72 flex items-center justify-center overflow-hidden cursor-zoom-in'
                       : 'flex-1 min-h-0 rounded-lg border border-black/10 bg-[#F5F4F0] p-1 flex items-center justify-center overflow-hidden cursor-zoom-in'
                   }
                   title="클릭하여 To-Be 화면 확대"
@@ -348,7 +344,7 @@ export function CardContent({ card, mode }: CardContentProps) {
               <div
                 className={
                   isR
-                    ? 'max-w-[310px] mx-auto w-full rounded-lg border border-black/15 bg-[#FAF7F2] p-3.5 space-y-2.5'
+                    ? 'max-w-[310px] mx-auto w-full border-l border-black/10 pl-4 py-2 space-y-2.5'
                     : 'flex-1 min-h-0 rounded-lg border border-black/15 bg-[#FAF7F2] p-2 flex flex-col justify-between gap-1.5'
                 }
               >
@@ -417,11 +413,10 @@ export function CardContent({ card, mode }: CardContentProps) {
       case 'trailer-story':
         return (
           <>
-            <div className="flex items-center justify-between gap-2 shrink-0">
-              <span className={tLabel} style={{ color: TONE_COLOR[data.labelTone] }}>{data.label}</span>
+            <div className="flex items-start justify-between gap-2 shrink-0">
+              <h3 className={`${tTitle} min-w-0`}>{data.title}</h3>
               {readBtn}
             </div>
-            <h3 className={`${tTitle} shrink-0`}>{data.title}</h3>
             <p className={`${tBody} flex-1`} style={{ color: 'var(--ink-2)' }}>
               <RichTextView spans={data.body} />
             </p>
@@ -431,11 +426,10 @@ export function CardContent({ card, mode }: CardContentProps) {
       case 'paragraphs':
         return (
           <>
-            <div className="flex items-center justify-between gap-2 shrink-0">
-              <span className={tLabel} style={{ color: TONE_COLOR[data.labelTone] }}>{data.label}</span>
+            <div className="flex items-start justify-between gap-2 shrink-0">
+              <h3 className={`${tTitle} min-w-0`}>{data.title}</h3>
               {readBtn}
             </div>
-            {data.title && <h3 className={`${tTitle} shrink-0`}>{data.title}</h3>}
             <div className={`space-y-1.5 ${tBody} flex-1`} style={{ color: 'var(--ink-2)' }}>
               {data.paragraphs.map((p, idx) => (
                 <p key={idx}>
@@ -449,8 +443,8 @@ export function CardContent({ card, mode }: CardContentProps) {
       case 'screens':
         return (
           <>
-            <div className="flex items-center justify-between gap-2 shrink-0">
-              <span className={tLabel} style={{ color: TONE_COLOR[data.labelTone] }}>{data.label}</span>
+            <div className="flex items-start justify-between gap-2 shrink-0">
+              <h3 className={`${tTitle} min-w-0`}>{data.title}</h3>
               {readBtn}
             </div>
             <div className={`grid grid-cols-2 gap-2.5 ${isR ? 'h-56' : 'flex-1 min-h-0'}`}>
@@ -461,7 +455,9 @@ export function CardContent({ card, mode }: CardContentProps) {
                     key={slot.imageKey}
                     type="button"
                     onClick={() => openLightbox({ src: imgSrc, alt: slot.alt })}
-                    className="relative rounded-lg border border-black/10 bg-[#F5F4F0] p-1 flex items-center justify-center overflow-hidden cursor-zoom-in"
+                    className={`relative flex items-center justify-center overflow-hidden cursor-zoom-in ${
+                      isR ? '' : 'rounded-lg border border-black/10 bg-[#F5F4F0] p-1'
+                    }`}
                     title="클릭하여 크게 보기"
                   >
                     <MediaAsset
@@ -481,10 +477,8 @@ export function CardContent({ card, mode }: CardContentProps) {
         const showMedia = Boolean(data.media && codeViewMode === 'media');
         return (
           <>
-            <div className="flex items-center justify-between gap-1.5 shrink-0">
-              <span className={`${tLabel} truncate`} style={{ color: TONE_COLOR[data.labelTone] }}>
-                {data.label}
-              </span>
+            <div className="flex items-start justify-between gap-1.5 shrink-0">
+              <h3 className={`${tTitle} min-w-0 truncate`}>{data.title}</h3>
               <div className="flex items-center gap-1 shrink-0">
                 {data.media && (
                   <div className="wf-switch">
@@ -512,7 +506,7 @@ export function CardContent({ card, mode }: CardContentProps) {
                 <div
                   className={
                     isR
-                      ? 'rounded-lg overflow-hidden border border-black/10'
+                      ? 'overflow-hidden'
                       : 'flex-1 min-h-0 rounded-lg overflow-hidden border border-black/10 flex items-center justify-center'
                   }
                   style={{ backgroundColor: '#111318' }}
@@ -568,15 +562,6 @@ export function CardContent({ card, mode }: CardContentProps) {
       case 'goal':
         return (
           <>
-            <div className="flex items-center justify-between gap-2 shrink-0">
-              <span className={tLabel} style={{ color: TONE_COLOR[data.labelTone] }}>{data.label}</span>
-              <span
-                className="text-[9.5px] font-bold px-1.5 py-0.5 rounded"
-                style={{ background: 'var(--accent-tint)', color: 'var(--accent)' }}
-              >
-                {data.badge}
-              </span>
-            </div>
             <h3 className={`${tTitle} shrink-0`}>{data.title}</h3>
             <p className={`${tBody} flex-1`} style={{ color: 'var(--ink-2)' }}>
               {data.body}

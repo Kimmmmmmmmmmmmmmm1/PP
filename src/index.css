@@ -483,19 +483,21 @@ body.document-mode #modal-top-bar { display: none; }
 #portfolio-shell.modal-open .doc-section { border-bottom: none; padding: 1.25rem 0 2rem; }
 
 .doc-callout {
-    background-color: #F7F7F5;
-    border-left: 3px solid var(--ink-1);
-    border-radius: 4px;
-    padding: 0.9rem 1.1rem;
+    background-color: transparent;
+    border-left: 2px solid var(--ink-1);
+    padding: 0.2rem 0 0.2rem 1rem;
 }
 .doc-callout.accent { border-left-color: var(--accent); }
 .doc-callout.slate { border-left-color: var(--slate); }
 
 .doc-figure {
-    background-color: #FFFFFF;
-    border: 1px solid rgba(22, 21, 19, 0.1);
-    border-radius: 8px;
-    padding: 1rem 1.25rem;
+    margin: 0;
+    padding: 0.5rem 0;
+}
+
+#card-reader-body .paper-recessed {
+    background-color: transparent;
+    border-radius: 0;
 }
 
 .doc-upload {

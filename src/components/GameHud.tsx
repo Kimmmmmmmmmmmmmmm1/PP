@@ -1,12 +1,12 @@
 import { useAppStore } from '../store/appStore';
 
 const NAV_BLOCKS = [
-  { id: 'b1-1', desktop: '1-1', mobile: '1-1' },
-  { id: 'b1-2', desktop: '1-2', mobile: '1-2' },
-  { id: 'b1-3', desktop: '1-3', mobile: '1-3' },
-  { id: 'b2', desktop: '2 Blunder', mobile: '2' },
-  { id: 'b3', desktop: '3 한글워드', mobile: '3' },
-  { id: 'b4', desktop: '4 ExamMaker', mobile: '4' },
+  { id: 'b1-1', desktop: '쿠키 진단', mobile: '진단' },
+  { id: 'b1-2', desktop: '재화 분석', mobile: '분석' },
+  { id: 'b1-3', desktop: '개선 검증', mobile: '검증' },
+  { id: 'b2', desktop: 'Blunder to Brilliant', mobile: '체스' },
+  { id: 'b3', desktop: '한글 워드', mobile: '한글' },
+  { id: 'b4', desktop: 'ExamMaker', mobile: '시험지' },
 ];
 
 export function GameHud() {

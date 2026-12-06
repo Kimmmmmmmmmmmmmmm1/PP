@@ -77,20 +77,13 @@ export function ProjectProfile({ profile, compact = false }: ProjectProfileProps
   return (
     <section
       aria-label="프로젝트 프로필"
-      className={`paper-recessed rounded-xl ${compact ? 'p-2.5 space-y-2' : 'p-3.5 sm:p-4 space-y-3'}`}
+      className={`${compact ? 'py-2 space-y-2' : 'border-y border-black/10 py-3 space-y-3'}`}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[10px] font-bold tracking-[0.16em]" style={{ color: 'var(--ink-3)' }}>
-          PROJECT PROFILE
+        <span className="text-xs font-medium" style={{ color: 'var(--ink-3)' }}>
+          진행 기간
         </span>
-        <span
-          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold"
-          style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent)' }}
-        >
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path strokeLinecap="round" d="M12 7v5l3 2" />
-          </svg>
+        <span className="text-sm font-semibold" style={{ color: 'var(--ink-1)' }}>
           {profile.duration}
         </span>
       </div>
@@ -103,12 +96,12 @@ export function ProjectProfile({ profile, compact = false }: ProjectProfileProps
             <span className="text-[10px] font-semibold sm:text-[11px]" style={{ color: 'var(--ink-3)' }}>
               {group.label}
             </span>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
               {group.tools.map((tool) => (
                 <span
                   key={tool}
-                  className={`inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white/70 font-semibold ${
-                    compact ? 'px-2 py-1 text-[9px]' : 'px-2.5 py-1.5 text-[11px]'
+                  className={`inline-flex items-center gap-1.5 font-medium ${
+                    compact ? 'text-[9px]' : 'text-[11px]'
                   }`}
                   style={{ color: 'var(--ink-2)' }}
                 >

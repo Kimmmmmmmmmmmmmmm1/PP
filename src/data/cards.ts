@@ -13,8 +13,7 @@ import type { CardData, CardId } from './types';
 export const CARD_C1_DIAG: CardData = {
   id: 'c1-diag',
   kind: 'boxes',
-  label: '01-1 · 현황 진단 & Core Value',
-  labelTone: 'accent',
+  title: '현황 진단',
   boxPadding: 'md',
   boxes: [
     {
@@ -40,17 +39,16 @@ export const CARD_C1_DIAG: CardData = {
 export const CARD_C1_SKU: CardData = {
   id: 'c1-sku',
   kind: 'boxes',
-  label: '01-2 · 실측 병목 발견',
-  labelTone: 'slate',
+  title: '재화 소모 병목',
   boxPadding: 'md',
   boxes: [
     {
-      heading: '병목 1 · 코인 Sink 불균형',
+      heading: '코인 소모 불균형',
       headingTone: 'ink1',
       body: '본편 힌트(100·200·300코인) 대비 오븐 레이스 이어하기는 횟수 무제한 15코인(+30초) 고정(최저가 1/6 이하)으로 무료 코인이 소진되지 않음.',
     },
     {
-      heading: '병목 2 · 실패 구간 RV 공백',
+      heading: '실패 구간의 RV 공백',
       headingTone: 'accent',
       body: '진입(10코인/1일 1회 RV)과 달리 8/14 타임오버 팝업에 RV가 없어 코인 Hoarding 무과금층이 그대로 이탈.',
     },
@@ -72,8 +70,7 @@ export const CARD_C1_SKU: CardData = {
 export const CARD_C1_BENCH: CardData = {
   id: 'c1-bench',
   kind: 'table',
-  label: '01-3 · 글로벌 퍼즐 3종 비교 (본편·이벤트 분리)',
-  labelTone: 'accent',
+  title: '퍼즐 게임 비교',
   headers: [
     { text: '비교 항목', className: 'w-16' },
     { text: 'Word Cookies!', tone: 'accent' },
@@ -123,17 +120,16 @@ export const CARD_C1_BENCH: CardData = {
 export const CARD_C1_SOL: CardData = {
   id: 'c1-sol',
   kind: 'boxes',
-  label: '01-4 · 개선 제안 — 2트랙 & 카니발라이제이션 방어',
-  labelTone: 'slate',
+  title: '개선 제안',
   boxPadding: 'md',
   boxes: [
     {
-      heading: '제안 1 · 점증형 이어하기 (15 → 30 → 50코인)',
+      heading: '점증형 이어하기 (15 → 30 → 50코인)',
       headingTone: 'ink1',
       body: '1회차(15코인)는 유지하고 반복 비용을 상향해 코인 Sink 정상화 및 상점 번들 전환 유도. 3회차(50코인)도 본편 최저가 힌트(100)의 절반이라 반발 최소화.',
     },
     {
-      heading: '제안 2 · 세그먼트 격리 RV (+30초)',
+      heading: '세그먼트 격리 RV (+30초)',
       headingTone: 'slate',
       body: '비과금·미소비 세그먼트의 달성률 70% 이상 1차 타임오버 시 라운드당 1회만 +30초 연장 RV를 격리 노출해 기존 코인 소비층 잠식을 방어.',
     },
@@ -143,16 +139,14 @@ export const CARD_C1_SOL: CardData = {
 export const CARD_C1_WF: CardData = {
   id: 'c1-wf',
   kind: 'wireframe',
-  label: '01-5 · 인게임 화면 비교 — As-Is / To-Be',
-  labelTone: 'accent',
+  title: '오븐 레이스 설계',
   wireframe: WIREFRAME_DATA,
 };
 
 export const CARD_C1_SPEC: CardData = {
   id: 'c1-spec',
   kind: 'table',
-  label: '01-6 · 협업 스펙표 & A/B 테스트 검증 지표',
-  labelTone: 'slate',
+  title: '적용 조건과 검증 지표',
   headers: [{ text: '구분' }, { text: '조건 / 지표' }, { text: '제한 / 목적' }],
   rows: [
     {
@@ -177,9 +171,7 @@ export const CARD_C1_SPEC: CardData = {
 export const CARD_C2_STORY: CardData = {
   id: 'c2-story',
   kind: 'trailer-story',
-  label: '02-1 · Blunder to Brilliant',
-  labelTone: 'accent',
-  title: '직접 제작·스팀 출시 준비 과정에서 잡은 밸런스',
+  title: '출시 전 밸런스 조정',
   body: [
     '체스 로그라이크 게임을 처음부터 끝까지 만들어 현재 ',
     { text: '스팀 출시를 기다리고', strong: true, tone: 'ink1' },
@@ -192,8 +184,7 @@ export const CARD_C2_STORY: CardData = {
 export const CARD_C2_CHART: CardData = {
   id: 'c2-chart',
   kind: 'chart',
-  label: '02-2 · 자동화 헤드리스 시뮬레이터 & 밸런스',
-  labelTone: 'slate',
+  title: '시뮬레이션 결과와 밸런스',
   subtitle: '원하는 판 수를 설정해 돌리는 대량 헤드리스 시뮬레이션',
   chartKind: 'balance',
   chartImage: {
@@ -212,8 +203,6 @@ export const CARD_C2_CHART: CardData = {
 export const CARD_C3_OVERVIEW: CardData = {
   id: 'c3-overview',
   kind: 'paragraphs',
-  label: '03-1 · 한글 워드',
-  labelTone: 'accent',
   title: '원래 있던 보드게임을 직접 구현한 시도',
   paragraphs: [
     [
@@ -230,19 +219,18 @@ export const CARD_C3_OVERVIEW: CardData = {
 export const CARD_C3_TECH: CardData = {
   id: 'c3-tech',
   kind: 'paragraphs',
-  label: '03-2 · 단어 검증 · 리더보드 · 멀티플레이',
-  labelTone: 'slate',
+  title: '단어 검증과 온라인 대전',
   paragraphs: [
     [
-      { text: '① 단어 검증 로직:', strong: true, tone: 'ink1' },
+      { text: '단어 검증 로직:', strong: true, tone: 'ink1' },
       ' 사전 데이터를 불러와 입력 단어를 빠르게 대조하고 예외 케이스를 처리했습니다.',
     ],
     [
-      { text: '② Photon 멀티플레이:', strong: true, tone: 'ink1' },
+      { text: 'Photon 멀티플레이:', strong: true, tone: 'ink1' },
       ' 다른 유저와 대전할 수 있도록 온라인 멀티플레이를 구현했습니다.',
     ],
     [
-      { text: '③ 멀티플레이 구현:', strong: true, tone: 'ink1' },
+      { text: '온라인 대전 운영:', strong: true, tone: 'ink1' },
       ' 대전 모드를 붙이며 동기화·매칭 대기·어뷰징 방지를 고민했습니다. 덕분에 개발 공수를 이해하며 기획을 조율할 수 있습니다.',
     ],
   ],
@@ -251,8 +239,7 @@ export const CARD_C3_TECH: CardData = {
 export const CARD_C3_SCREENS: CardData = {
   id: 'c3-screens',
   kind: 'screens',
-  label: '03-3 · 한글 워드 실제 화면 캡처',
-  labelTone: 'slate',
+  title: '게임 플레이와 온라인 화면',
   slots: [
     { imageKey: 'case3a', alt: '한글 워드 플레이', poster: hangulPlayPoster, placeholderLines: ['+ 플레이 화면', '올리기'] },
     { imageKey: 'case3b', alt: '한글 워드 리더보드', placeholderLines: ['+ 리더보드·대전', '올리기'] },
@@ -262,8 +249,6 @@ export const CARD_C3_SCREENS: CardData = {
 export const CARD_C4_STORY: CardData = {
   id: 'c4-story',
   kind: 'paragraphs',
-  label: '04-1 · ExamMaker',
-  labelTone: 'accent',
   title: 'AI가 만든 문제를 편집해 시험지로 출력하는 도구',
   paragraphs: [
     [
@@ -282,8 +267,7 @@ export const CARD_C4_STORY: CardData = {
 export const CARD_C4_FLOW: CardData = {
   id: 'c4-flow',
   kind: 'code',
-  label: '04-2 · AI JSON 시험지 변환·인쇄 & 실무 활용',
-  labelTone: 'slate',
+  title: 'AI 문제 변환과 시험지 출력',
   code: { title: '중간고사 대비', q: '...', ans: 2 },
   note: [
     { text: 'PM 실무 연결:', strong: true, tone: 'ink1' },
@@ -300,9 +284,6 @@ export const CARD_C4_FLOW: CardData = {
 export const CARD_GOAL: CardData = {
   id: 'goal-card',
   kind: 'goal',
-  label: '★ STAGE CLEAR · 마무리',
-  labelTone: 'slate',
-  badge: 'CLEAR',
   title: '직접 해보고, 숫자로 확인하고, 팀과 맞춰가겠습니다.',
   body: '끝까지 플레이해 주셔서 감사합니다. 맡게 될 퍼즐 게임을 누구보다 오래 해보며 작은 개선부터 차근차근 쌓아가겠습니다.',
 };

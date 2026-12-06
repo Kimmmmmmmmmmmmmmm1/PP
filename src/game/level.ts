@@ -149,7 +149,6 @@ export function createLevel(): LevelData {
   const qBlocks: QBlock[] = [
     {
       id: 'b1-1',
-      num: '1-1',
       label: 'Word Cookies! 현황·병목',
       groundBox: false,
       itemType: 'mushroom',
@@ -170,7 +169,6 @@ export function createLevel(): LevelData {
     },
     {
       id: 'b1-2',
-      num: '1-2',
       label: 'Word Cookies! 비교·제안',
       groundBox: false,
       itemType: 'flower',
@@ -191,7 +189,6 @@ export function createLevel(): LevelData {
     },
     {
       id: 'b1-3',
-      num: '1-3',
       label: 'Word Cookies! 화면·스펙',
       groundBox: false,
       itemType: 'star',
@@ -212,7 +209,6 @@ export function createLevel(): LevelData {
     },
     {
       id: 'b2',
-      num: '2',
       label: 'Blunder to Brilliant',
       groundBox: false,
       itemType: 'mushroom',
@@ -233,7 +229,6 @@ export function createLevel(): LevelData {
     },
     {
       id: 'b3',
-      num: '3',
       label: '한글 워드 (보드게임 구현)',
       groundBox: false,
       itemType: 'flower',
@@ -255,7 +250,6 @@ export function createLevel(): LevelData {
     },
     {
       id: 'b4',
-      num: '4',
       label: 'ExamMaker',
       groundBox: false,
       itemType: 'star',

@@ -33,7 +33,7 @@ export function PortfolioShell() {
     }
   }, [modalSheet]);
 
-  const meta = modalSheet ? SHEET_META[modalSheet] : { badge: '01', title: '상세 보기' };
+  const meta = modalSheet ? SHEET_META[modalSheet] : { title: '상세 보기' };
   const sheetClass = (id: SheetId, base: string) =>
     `${base}${modalSheet === id ? ' active-sheet' : ''}`;
 
@@ -56,13 +56,6 @@ export function PortfolioShell() {
           style={{ backgroundColor: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(8px)', boxShadow: 'inset 0 -1px 0 0 var(--hairline)' }}
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <span
-              id="modal-block-badge"
-              className="text-[11px] font-bold px-2 py-0.5 rounded text-white shrink-0"
-              style={{ backgroundColor: 'var(--accent)' }}
-            >
-              {meta.badge}
-            </span>
             <span id="modal-block-title" className="text-sm font-bold truncate">
               {meta.title}
             </span>
@@ -142,7 +135,7 @@ export function PortfolioShell() {
                   </tbody>
                 </table>
               </div>
-              <div className="w-36 h-48 sm:w-40 sm:h-52 border border-black/10 bg-white overflow-hidden shrink-0">
+              <div className="w-36 h-48 sm:w-40 sm:h-52 rounded-md bg-white overflow-hidden shrink-0">
                 <img
                   src={profilePhotoImg}
                   alt={`${PROFILE_DATA.name} 프로필 사진`}
@@ -182,9 +175,6 @@ export function PortfolioShell() {
           {/* COVER LETTER */}
           <article id="sheet-coverletter" className={sheetClass('coverletter', 'portfolio-sheet doc-section space-y-6')}>
             <div className="space-y-1.5">
-              <p className="text-xs font-bold tracking-wide" style={{ color: 'var(--slate)' }}>
-                {coverletter.label}
-              </p>
               <Editable as="h2" className="text-xl sm:text-2xl font-bold tracking-tight leading-snug">
                 {coverletter.title}
               </Editable>
@@ -205,9 +195,6 @@ export function PortfolioShell() {
           {/* CASE 01 */}
           <article id="sheet-case-01" className={sheetClass('case-01', 'portfolio-sheet doc-section space-y-6')}>
             <div className="space-y-2">
-              <p className="text-xs font-bold tracking-wide" style={{ color: 'var(--accent)' }}>
-                {case01.label}
-              </p>
               <Editable as="h2" className="text-xl sm:text-2xl font-bold tracking-tight leading-snug">
                 {case01.title}
               </Editable>
@@ -245,7 +232,7 @@ export function PortfolioShell() {
                 <button
                   type="button"
                   onClick={() => openLightbox(case01.shopEvidence)}
-                  className="flex-1 min-h-[210px] rounded-lg border border-black/10 bg-[#F5F4F0] p-1.5 flex items-center justify-center overflow-hidden cursor-zoom-in"
+                  className="flex-1 min-h-[210px] flex items-center justify-center overflow-hidden cursor-zoom-in"
                   title="클릭하여 크게 보기"
                 >
                   <img src={case01.shopEvidence.src} alt={case01.shopEvidence.alt} className="w-full h-52 object-contain" loading="lazy" decoding="async" />
@@ -278,7 +265,7 @@ export function PortfolioShell() {
                     <button
                       type="button"
                       onClick={() => openLightbox(img)}
-                      className="w-full h-72 rounded-lg border border-black/10 bg-[#F5F4F0] p-2 flex items-center justify-center overflow-hidden cursor-zoom-in"
+                      className="w-full h-72 flex items-center justify-center overflow-hidden cursor-zoom-in"
                       title="클릭하여 크게 보기"
                     >
                       <img src={img.src} alt={img.alt} className="w-full h-full object-contain" loading="lazy" decoding="async" />
@@ -361,7 +348,7 @@ export function PortfolioShell() {
                       <button
                         type="button"
                         onClick={() => openLightbox(case01.wireframe.asisImage)}
-                        className="w-full h-80 rounded-lg border border-black/10 bg-[#F5F4F0] p-2 flex items-center justify-center overflow-hidden cursor-zoom-in"
+                        className="w-full h-80 flex items-center justify-center overflow-hidden cursor-zoom-in"
                         title="클릭하여 크게 보기"
                       >
                         <img
@@ -385,7 +372,7 @@ export function PortfolioShell() {
                         className={
                           toBeImg
                             ? 'max-w-[300px] space-y-2.5'
-                            : 'max-w-[300px] rounded-lg border border-black/15 bg-[#FAF7F2] p-4 space-y-3'
+                            : 'max-w-[300px] border-l border-black/10 pl-4 py-2 space-y-3'
                         }
                       >
                         <div className="wf-switch w-full justify-between no-print">
@@ -410,7 +397,7 @@ export function PortfolioShell() {
                             <button
                               type="button"
                               onClick={() => openLightbox(toBeImg)}
-                              className="w-full h-72 rounded-lg border border-black/10 bg-[#F5F4F0] p-1.5 flex items-center justify-center overflow-hidden cursor-zoom-in"
+                              className="w-full h-72 flex items-center justify-center overflow-hidden cursor-zoom-in"
                               title="클릭하여 크게 보기"
                             >
                               <img
@@ -572,9 +559,6 @@ export function PortfolioShell() {
           {/* CASE 02 */}
           <article id="sheet-case-02" className={sheetClass('case-02', 'portfolio-sheet doc-section space-y-5')}>
             <div className="space-y-1.5">
-              <p className="text-xs font-bold tracking-wide" style={{ color: 'var(--accent)' }}>
-                {case02.label}
-              </p>
               <Editable as="h2" className="text-xl sm:text-2xl font-bold tracking-tight leading-snug">
                 {case02.title}
               </Editable>
@@ -593,7 +577,7 @@ export function PortfolioShell() {
               <figcaption className="text-xs font-bold" style={{ color: 'var(--ink-2)' }}>
                 {case02.simulatorMediaTitle}
               </figcaption>
-              <div className="overflow-hidden rounded-lg border border-black/10" style={{ backgroundColor: '#1B1A17' }}>
+              <div className="overflow-hidden" style={{ backgroundColor: '#1B1A17' }}>
                 <MediaAsset
                   src={case02.simulatorMediaSrc}
                   poster={case02.simulatorMediaPoster}
@@ -610,7 +594,7 @@ export function PortfolioShell() {
               <figcaption className="text-xs font-bold" style={{ color: 'var(--ink-2)' }}>
                 {case02.chartTitle}
               </figcaption>
-              <div className="overflow-hidden rounded-lg border border-black/10" style={{ backgroundColor: '#1B1A17' }}>
+              <div className="overflow-hidden" style={{ backgroundColor: '#1B1A17' }}>
                 <img
                   src={case02.chartImage.src}
                   alt={case02.chartImage.alt}
@@ -625,9 +609,6 @@ export function PortfolioShell() {
           {/* CASE 03 */}
           <article id="sheet-case-03" className={sheetClass('case-03', 'portfolio-sheet doc-section space-y-5')}>
             <div className="space-y-2">
-              <p className="text-xs font-bold tracking-wide" style={{ color: 'var(--accent)' }}>
-                {case03.label}
-              </p>
               <Editable as="h2" className="text-xl sm:text-2xl font-bold tracking-tight leading-snug">
                 {case03.title}
               </Editable>
@@ -654,7 +635,7 @@ export function PortfolioShell() {
                     <button
                       type="button"
                       onClick={() => openLightbox({ src: imgSrc, alt: slot.alt })}
-                      className="w-full h-56 rounded-lg border border-black/10 bg-[#F5F4F0] p-1 flex items-center justify-center overflow-hidden cursor-zoom-in"
+                      className="w-full h-56 flex items-center justify-center overflow-hidden cursor-zoom-in"
                       title="클릭하여 크게 보기"
                     >
                       <MediaAsset
@@ -677,9 +658,6 @@ export function PortfolioShell() {
           {/* CASE 04 */}
           <article id="sheet-case-04" className={sheetClass('case-04', 'portfolio-sheet doc-section space-y-5')}>
             <div className="space-y-2">
-              <p className="text-xs font-bold tracking-wide" style={{ color: 'var(--accent)' }}>
-                {case04.label}
-              </p>
               <Editable as="h2" className="text-xl sm:text-2xl font-bold tracking-tight leading-snug">
                 {case04.title}
               </Editable>
@@ -692,7 +670,7 @@ export function PortfolioShell() {
               <figcaption className="text-xs font-bold" style={{ color: 'var(--ink-2)' }}>
                 {case04.demoMediaTitle}
               </figcaption>
-              <div className="overflow-hidden rounded-lg border border-black/10" style={{ backgroundColor: '#111318' }}>
+              <div className="overflow-hidden" style={{ backgroundColor: '#111318' }}>
                 <MediaAsset
                   src={case04.demoMediaSrc}
                   poster={case04.demoMediaPoster}
@@ -723,9 +701,6 @@ export function PortfolioShell() {
 
           {/* CLOSING */}
           <article id="sheet-closing" className={sheetClass('closing', 'portfolio-sheet doc-section space-y-3 print-avoid')}>
-            <p className="text-xs font-bold tracking-wide" style={{ color: 'var(--slate)' }}>
-              {closing.label}
-            </p>
             <Editable as="h2" className="text-xl sm:text-2xl font-bold tracking-tight leading-snug">
               {closing.title}
             </Editable>

@@ -1786,7 +1786,7 @@ export class GameEngine {
         if (unBlk) {
           player.x = unBlk.respawnX;
           player.y = unBlk.respawnY - 12;
-          this.emitToast(`먼저 [? ${unBlk.num}] 블럭을 열어 발판을 띄우세요.`);
+          this.emitToast(`먼저 [${unBlk.label}] 블럭을 열어 발판을 띄우세요.`);
         } else {
           player.x = player.lastSafeX;
           player.y = player.lastSafeY - 12;

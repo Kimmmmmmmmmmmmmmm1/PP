@@ -131,14 +131,12 @@ export type CardId =
 
 interface CardBase {
   id: CardId;
-  label: string;
-  labelTone: 'accent' | 'slate';
+  title: string;
 }
 
 export type CardData =
   | (CardBase & {
       kind: 'boxes';
-      title?: string;
       boxPadding?: 'lg' | 'md';
       boxes: { heading: string; headingTone: Tone; body: string }[];
       evidenceImages?: EvidenceImage[];
@@ -173,12 +171,10 @@ export type CardData =
     })
   | (CardBase & {
       kind: 'trailer-story';
-      title: string;
       body: RichText;
     })
   | (CardBase & {
       kind: 'paragraphs';
-      title?: string;
       paragraphs: RichText[];
     })
   | (CardBase & {
@@ -198,21 +194,17 @@ export type CardData =
     })
   | (CardBase & {
       kind: 'goal';
-      badge: string;
-      title: string;
       body: string;
     });
 
 export interface CoverLetterDoc {
   id: 'coverletter';
-  label: string;
   title: string;
   sections: { heading: string; body: string }[];
 }
 
 export interface Case01Doc {
   id: 'case-01';
-  label: string;
   title: string;
   overviewTitle: string;
   overviewItems: { label: string; text: string }[];
@@ -242,7 +234,6 @@ export interface Case01Doc {
 
 export interface Case02Doc {
   id: 'case-02';
-  label: string;
   title: string;
   body: RichText;
   simulatorMediaTitle: string;
@@ -258,7 +249,6 @@ export interface Case02Doc {
 
 export interface Case03Doc {
   id: 'case-03';
-  label: string;
   title: string;
   intro: string;
   profile: ProjectProfileData;
@@ -268,7 +258,6 @@ export interface Case03Doc {
 
 export interface Case04Doc {
   id: 'case-04';
-  label: string;
   title: string;
   intro: RichText;
   profile: ProjectProfileData;
@@ -281,7 +270,6 @@ export interface Case04Doc {
 
 export interface ClosingDoc {
   id: 'closing';
-  label: string;
   title: string;
   body: string;
 }
@@ -295,4 +283,4 @@ export interface DocumentsData {
   closing: ClosingDoc;
 }
 
-export type SheetMetaMap = Record<SheetId, { badge: string; title: string }>;
+export type SheetMetaMap = Record<SheetId, { title: string }>;

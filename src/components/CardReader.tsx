@@ -70,7 +70,7 @@ export function CardReader() {
           style={{ backgroundColor: 'var(--canvas)', boxShadow: 'inset 0 1px 0 0 var(--hairline)' }}
         >
           <button type="button" onClick={() => stepCardReader(-1)} className="action-btn action-btn-soft px-3.5 py-2 text-xs">
-            ◀ 이전 카드
+            이전 카드
           </button>
           <button
             type="button"
@@ -80,7 +80,7 @@ export function CardReader() {
             프로젝트 전체 보기
           </button>
           <button type="button" onClick={() => stepCardReader(1)} className="action-btn action-btn-dark px-3.5 py-2 text-xs">
-            다음 카드 ▶
+            다음 카드
           </button>
         </div>
       </div>
